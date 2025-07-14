@@ -16,14 +16,14 @@ import { appleBite } from './audioAdv.js';
 import { bouncingProjectile } from './magicProjectile.js';
 import { lightningBouncingSpell } from './spells.js';
 
-const DURATION = 0;
-const DAMAGE = 1;
-const DISTANCE = 2;
-const SPEED = 3;
-const PERCENT = 4;
-const PROBABILITY = 5;
-const BOUNCES = 6;
-const DPS = 7;
+export const DURATION = 0;
+export const DAMAGE = 1;
+export const DISTANCE = 2;
+export const SPEED = 3;
+export const PERCENT = 4;
+export const PROBABILITY = 5;
+export const BOUNCES = 6;
+export const DPS = 7;
 
 export function EffectFunction(name) {
 	this.name = name;
@@ -142,7 +142,7 @@ export var currentPowerups = [];
 var currentCherry = null;
 var currentPineapple = null;
 var currentBanana = null;
-var numPowerups = 0;
+export var numPowerups = 0;
 
 export function getItem(name, array) {
 	for (var i = 0; i < array.length; i++) {
@@ -470,13 +470,13 @@ itemClass.prototype.setBagScale = function (bagScale) {
 
 itemClass.prototype.setPic = function (bruteFilename, wizardFilename, nerdFilename) {
 	if (this.type == 'consumable') {
-		var image = document.createElement('img');
+		const image = document.createElement('img');
 		image.src = `images/${bruteFilename}`;
 		this.pic = image;
 		return this;
 	}
 	if (wizardFilename === undefined && nerdFilename === undefined) {
-		var image = document.createElement('img');
+		const image = document.createElement('img');
 		image.src = `images/${bruteFilename}`;
 		this.pic = {
 			Brute: image,
@@ -666,18 +666,18 @@ export function createItemCopy(itemToCopy) {
 	item.cost = randomInt(Math.ceil((7 * item.cost) / 8), Math.ceil((9 * item.cost) / 8));
 
 	var effectsToRemove = [];
-	for (var i = 0; i < item.effectFunctions.length; i++) {
+	for (let i = 0; i < item.effectFunctions.length; i++) {
 		var curr = item.effectFunctions[i];
 		if (Math.random() > curr.chanceToBind) {
 			effectsToRemove.push(i);
 		}
 	}
 	var newEffectFunctions = [];
-	for (var i = 0; i < item.effectFunctions.length; i++) {
+	for (let i = 0; i < item.effectFunctions.length; i++) {
 		if (effectsToRemove.indexOf(i) == -1) newEffectFunctions.push(item.effectFunctions[i]);
 	}
 
-	for (var i = 0; i < newEffectFunctions.length; i++) {
+	for (let i = 0; i < newEffectFunctions.length; i++) {
 		item.cost = Math.ceil(item.cost * 1.25);
 		var params = newEffectFunctions[i].params;
 		for (var j = 0; j < params.length; j++) {

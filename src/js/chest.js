@@ -129,14 +129,14 @@ function chestClass(numItems) {
 		} else {
 			colorRect(chestGridX - 10, chestGridY - 10, chestGridLength + 20, GC.BAG_SLOTS_Y + 20, '#555555');
 			colorRect(chestGridX, chestGridY, chestGridLength, GC.BAG_SLOTS_Y, '#E0E0E0');
-			for (var i = 0; i < this.numItems + 1; i++) {
+			for (let i = 0; i < this.numItems + 1; i++) {
 				colorRect(chestGridX + GC.BAG_SLOTS_X * i, chestGridY, 3, GC.BAG_SLOTS_Y + 3, 'black');
 			}
-			for (var i = 0; i < 2; i++) {
+			for (let i = 0; i < 2; i++) {
 				colorRect(chestGridX, chestGridY, chestGridLength, 3, 'black');
 				colorRect(chestGridX, chestGridY + GC.BAG_SLOTS_Y, chestGridLength, 3, 'black');
 			}
-			for (var i = 0; i < this.itemsLeft; i++) {
+			for (let i = 0; i < this.itemsLeft; i++) {
 				var item = this.items[i];
 				if (item.type == 'consumable') {
 					drawImageRotatedScaled(

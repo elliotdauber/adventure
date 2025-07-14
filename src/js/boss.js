@@ -131,11 +131,10 @@ export function bombBossAttack(source) {
 
 //could make more general for all enemy types
 function spawnSpiderInRandomLocation() {
-	var x;
-	var y;
+	var x, y; // Declare once at function scope
 	while (true) {
-		var x = randomInt(0, canvas.width);
-		var y = randomInt(0, canvas.height);
+		x = randomInt(0, canvas.width);
+		y = randomInt(0, canvas.height);
 		var index = getIndexFromXY(x, y);
 		if (trackGrid[index] == TRACK_ROAD) {
 			var newSpider = spawnSpider();
@@ -149,7 +148,8 @@ function spawnSpiderInRandomLocation() {
 
 export function bombBossSpiderSpawn(source) {
 	var numSpiders = 0;
-	for (var i = 0; i < enemies.length; i++) {
+	var i; // Declare once at function scope
+	for (i = 0; i < enemies.length; i++) {
 		if (enemies[i].alive && enemies[i].picConstant == SPIDER_START) {
 			numSpiders++;
 		}
@@ -157,7 +157,7 @@ export function bombBossSpiderSpawn(source) {
 	if (numSpiders > 15) {
 		return 0;
 	}
-	for (var i = 0; i < 6; i++) {
+	for (i = 0; i < 6; i++) {
 		spawnSpiderInRandomLocation();
 	}
 	source.canAttack = false;

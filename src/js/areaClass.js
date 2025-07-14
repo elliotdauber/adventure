@@ -1,20 +1,17 @@
+import { area1Levels, area2Levels, area2Start, lobby, bossRoom } from './allLevels.js';
 import {
-	area1Levels,
-	area2Levels,
-	area2Start,
-	lobby,
 	iceCreamNPC,
 	kyleNPC,
+	questBaseball,
+	questBaseballBat,
 	questCar,
 	questCar2,
 	questHeart,
-	questBaseball,
-	questBaseballBat,
-	bossRoom,
-} from './allLevels.js';
+} from './questClass.js';
 import { TRACK_GOAL } from './map.js';
-import { linkLevels, loadLevel } from './levelClass.js';
-import { currentLevel, spawn, TELEPORT } from './mainAdv.js';
+import { linkLevels, loadLevel, spawn } from './levelClass.js';
+import { currentLevel } from './mainAdv.js';
+import { TELEPORT } from './map.js';
 import { createPlayableRandomLevels } from './levelMaker.js';
 
 var randomAreasArray = [];

@@ -1,7 +1,6 @@
 import { GC } from './GlobalConstants.js';
 import { colorRect, colorText, coloredOutlineRectCorners } from './graphicsCommon.js';
 import { camPanX, camPanY } from './cameraPan.js';
-import { GC } from './GlobalConstants.js';
 
 // Global variables from window
 var canvas = window.canvas;

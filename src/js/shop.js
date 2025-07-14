@@ -23,7 +23,6 @@ import {
 	setAllToDefaultColor,
 	colorRectOutline,
 	selectedInvColor,
-	rowCounter,
 } from './inventoryScreen.js';
 import { colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
 import { Notification } from './notifications.js';
@@ -565,7 +564,7 @@ function showShopInventory() {
 }
 
 function drawShopBagItems() {
-	rowCounter = 0;
+	let rowCounter = 0;
 	for (var i = 0; i < warrior.numBagItems; i++) {
 		var item = warrior.bag[i];
 		var color = determineItemTierColor(item);
@@ -725,7 +724,7 @@ function showShopItemSelection() {
 
 function drawShopItems() {
 	var shop = warrior.currentShop;
-	rowCounter = 0;
+	let rowCounter = 0;
 	for (var i = 0; i < shop.numItems; i++) {
 		var item = shop.items[i];
 		var color = determineItemTierColor(item);

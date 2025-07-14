@@ -106,9 +106,10 @@ export function enemyClass(name) {
 	this.reset = function () {
 		this.health = this.maxHealth;
 		this.alive = true;
+		var row, col; // Declare loop variables once
 
-		for (var row = 0; row < TRACK_ROWS; row++) {
-			for (var col = 0; col < TRACK_COLS; col++) {
+		for (row = 0; row < TRACK_ROWS; row++) {
+			for (col = 0; col < TRACK_COLS; col++) {
 				var index = getIndexFromXY(col, row);
 				if (trackGrid[index] == this.picConstant) {
 					trackGrid[index] = TRACK_ROAD;
@@ -151,9 +152,9 @@ export function enemyClass(name) {
 			Math.random() < this.moveToPlayerProbability &&
 			!this.movingToPlayer
 		) {
-			var dX = warrior.x - this.x;
-			var dY = warrior.y - this.y;
-			var dist = Math.sqrt(dX * dX + dY * dY);
+			const dX = warrior.x - this.x;
+			const dY = warrior.y - this.y;
+			const dist = Math.sqrt(dX * dX + dY * dY);
 			this.gotoX = this.x + (10 * this.UNIT_MOVE_RATE * dX) / dist;
 			this.gotoY = this.y + (10 * this.UNIT_MOVE_RATE * dY) / dist;
 			this.movingToPlayer = true;
@@ -164,9 +165,9 @@ export function enemyClass(name) {
 			if (Math.random() > 0.9) {
 				this.movingToPlayer = false;
 			}
-			var dX = this.gotoX - this.x;
-			var dY = this.gotoY - this.y;
-			var distToGo = Math.sqrt(dX * dX + dY * dY);
+			const dX = this.gotoX - this.x;
+			const dY = this.gotoY - this.y;
+			const distToGo = Math.sqrt(dX * dX + dY * dY);
 			var moveX;
 			var moveY;
 

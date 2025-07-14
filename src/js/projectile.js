@@ -5,7 +5,6 @@ import { colorCircle, drawImageRotatedScaled } from './graphicsCommon.js';
 import { gameDifficulty } from './settings.js';
 import { currentLevel } from './mainAdv.js';
 import { playerDamageSound } from './audioAdv.js';
-import { getIndexFromXY, TRACK_WALL, TRACK_DOOR } from './map.js';
 
 const ctx = window.ctx;
 

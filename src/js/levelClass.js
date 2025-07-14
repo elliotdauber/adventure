@@ -28,7 +28,6 @@ import {
 import { spawnGhost, spawnZombie, spawnSpider, spawnBombBoss } from './enemies.js';
 import { chests, spawnChests } from './chest.js';
 import { shops, spawnShops } from './shop.js';
-import { GC } from './GlobalConstants.js';
 import { Notification } from './notifications.js';
 import { ALL_LEVELS_COLS, ALL_LEVELS_ROWS } from './allLevels.js';
 import { colorRectOutline, mouseInBounds } from './inventoryScreen.js';
@@ -180,8 +179,8 @@ export function showMap(array) {
 				for (var j = 0; j < referenceArray.length; j++) {
 					var tile = referenceArray[j];
 					if (tile == 1) {
-						var wallCol = j % TRACK_COLS;
-						var wallRow = Math.floor(j / TRACK_COLS);
+						const wallCol = j % TRACK_COLS;
+						const wallRow = Math.floor(j / TRACK_COLS);
 						colorRect(
 							x + wallCol * GC.MAP_WALL_DIM,
 							y + wallRow * GC.MAP_WALL_DIM,
@@ -190,8 +189,8 @@ export function showMap(array) {
 							'#353535'
 						);
 					} else if (tile == 40 || tile == 41 || tile == 42 || tile == 43) {
-						var wallCol = j % TRACK_COLS;
-						var wallRow = Math.floor(j / TRACK_COLS);
+						const wallCol = j % TRACK_COLS;
+						const wallRow = Math.floor(j / TRACK_COLS);
 						colorRect(
 							x + wallCol * GC.MAP_WALL_DIM,
 							y + wallRow * GC.MAP_WALL_DIM,
@@ -218,7 +217,7 @@ export function showMap(array) {
 				colorRect(x + GC.MAP_LEVEL_W, connectY, GC.MAP_LEVEL_GAP, GC.MAP_CONNECT_W, 'coral');
 			}
 			if (curr.NPCArray.length) {
-				for (var j = 0; j < curr.NPCArray.length; j++) {
+				for (let j = 0; j < curr.NPCArray.length; j++) {
 					var currNPC = curr.NPCArray[j];
 					if (currNPC.quests[currNPC.currentQuestNum]?.checkPrerequisites()) {
 						colorRectOutline(
@@ -233,7 +232,7 @@ export function showMap(array) {
 					}
 				}
 			}
-			for (var j = 0; j < curr.questItemsArray.length; j++) {
+			for (let j = 0; j < curr.questItemsArray.length; j++) {
 				var currItem = curr.questItemsArray[j];
 				if (currItem.pickedUp) {
 					continue;

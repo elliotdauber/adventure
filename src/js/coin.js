@@ -60,21 +60,22 @@ export function Coin(source, value, pic) {
 }
 
 export function createCoins(source) {
+	var newCoin; // Declare once at function scope
 	while (source.coinYield > 0) {
 		if (source.coinYield >= 25) {
-			var newCoin = new Coin(source, 25, highCoinPic); //red
+			newCoin = new Coin(source, 25, highCoinPic); //red
 			coins.push(newCoin);
 			source.coinYield -= 25;
 		} else if (source.coinYield >= 10) {
-			var newCoin = new Coin(source, 25, mediumCoinPic); //blue
+			newCoin = new Coin(source, 25, mediumCoinPic); //blue
 			coins.push(newCoin);
 			source.coinYield -= 10;
 		} else if (source.coinYield >= 5) {
-			var newCoin = new Coin(source, 5, coinPic);
+			newCoin = new Coin(source, 5, coinPic);
 			coins.push(newCoin);
 			source.coinYield -= 5;
 		} else {
-			var newCoin = new Coin(source, source.coinYield, coinPic);
+			newCoin = new Coin(source, source.coinYield, coinPic);
 			coins.push(newCoin);
 			source.coinYield = 0;
 		}

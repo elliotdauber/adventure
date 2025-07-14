@@ -17,8 +17,7 @@ import {
 import { colorRect, colorCircle, drawImageRotatedScaled, coloredOutlineRectCorners } from './graphicsCommon.js';
 import { camPanX, camPanY } from './cameraPan.js';
 import { mouseOverMinimap } from './inputAdv.js';
-import { currentLevel, warrior, enemies } from './mainAdv.js';
-import { GC } from './GlobalConstants.js';
+import { currentLevel, enemies } from './mainAdv.js';
 import { questExclamationPic, questQuestionPic, trackPics } from './imageLoadingAdv.js';
 
 // Global variables from window
@@ -43,14 +42,14 @@ export function drawMinimap() {
 
 	var curr = currentLevel;
 	if (curr.north) {
-		var connectX =
+		const connectX =
 			GC.MINIMAP_MAIN_X +
 			getCol(curr.mapArray.indexOf(NORTH)) * GC.MINIMAP_WALL_DIM -
 			(3 * GC.MINIMAP_CONNECT_W) / 8;
 		colorRect(connectX, GC.MINIMAP_MAIN_Y, GC.MINIMAP_CONNECT_W, -(GC.MINIMAP_MAIN_Y - GC.MINIMAP_Y), 'coral');
 	}
 	if (curr.south) {
-		var connectX =
+		const connectX =
 			GC.MINIMAP_MAIN_X +
 			getCol(curr.mapArray.indexOf(SOUTH)) * GC.MINIMAP_WALL_DIM -
 			(3 * GC.MINIMAP_CONNECT_W) / 8;
@@ -63,7 +62,7 @@ export function drawMinimap() {
 		);
 	}
 	if (curr.east) {
-		var connectY =
+		const connectY =
 			GC.MINIMAP_MAIN_Y +
 			getRow(curr.mapArray.indexOf(EAST)) * GC.MINIMAP_WALL_DIM -
 			(3 * GC.MINIMAP_CONNECT_W) / 8;
@@ -76,7 +75,7 @@ export function drawMinimap() {
 		);
 	}
 	if (curr.west) {
-		var connectY =
+		const connectY =
 			GC.MINIMAP_MAIN_Y +
 			getRow(curr.mapArray.indexOf(WEST)) * GC.MINIMAP_WALL_DIM -
 			(3 * GC.MINIMAP_CONNECT_W) / 8;
@@ -84,11 +83,11 @@ export function drawMinimap() {
 	}
 
 	var referenceArray = curr.mapArray.slice();
-	for (var i = 0; i < referenceArray.length; i++) {
-		var tile = referenceArray[i];
+	for (let i = 0; i < referenceArray.length; i++) {
+		const tile = referenceArray[i];
 		if (tile == 1) {
-			var wallCol = i % TRACK_COLS;
-			var wallRow = Math.floor(i / TRACK_COLS);
+			const wallCol = i % TRACK_COLS;
+			const wallRow = Math.floor(i / TRACK_COLS);
 			colorRect(
 				GC.MINIMAP_MAIN_X + wallCol * GC.MINIMAP_WALL_DIM,
 				GC.MINIMAP_MAIN_Y + wallRow * GC.MINIMAP_WALL_DIM,
@@ -102,7 +101,7 @@ export function drawMinimap() {
 	var scaleX = GC.MINIMAP_MAIN_W / (TRACK_COLS * TRACK_W);
 	var scaleY = GC.MINIMAP_MAIN_H / (TRACK_ROWS * TRACK_H);
 
-	for (var i = 0; i < enemies.length; i++) {
+	for (let i = 0; i < enemies.length; i++) {
 		if (enemies[i].alive) {
 			var size = 2;
 			if (enemies[i].isBoss) {

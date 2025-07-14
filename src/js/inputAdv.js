@@ -65,10 +65,10 @@ export var showingLoseScreen = false;
 export var mouseOverHUD = false;
 export var mouseOverMinimap = false;
 
-const KEY_LEFT_ARROW = 37;
-const KEY_UP_ARROW = 38;
-const KEY_RIGHT_ARROW = 39;
-const KEY_DOWN_ARROW = 40;
+export const KEY_LEFT_ARROW = 37;
+export const KEY_UP_ARROW = 38;
+export const KEY_RIGHT_ARROW = 39;
+export const KEY_DOWN_ARROW = 40;
 
 const KEY_W = 87;
 const KEY_A = 65;
@@ -332,7 +332,7 @@ function keyPressed(evt) {
 	}
 
 	if (evt.keyCode == KEY_R && warrior.mana < warrior.maxMana) {
-		for (var i = 0; i < warrior.numBagItems; i++) {
+		for (let i = 0; i < warrior.numBagItems; i++) {
 			if (warrior.bag[i].name == 'grapes') {
 				warrior.bag.splice(i, 1);
 				warrior.numBagItems--;
@@ -361,12 +361,12 @@ function keyPressed(evt) {
 				new Notification('Need portal key!', 'pink');
 				return;
 			}
-			var portalIndex = 0;
+			let portalIndex = 0;
 			while (trackGrid[portalIndex] != PORTAL_IN || portalIndex == index) {
 				portalIndex++;
 			}
-			var row = getRow(portalIndex);
-			var col = getCol(portalIndex);
+			let row = getRow(portalIndex);
+			let col = getCol(portalIndex);
 			warrior.x = col * TRACK_W + TRACK_W / 2;
 			warrior.y = row * TRACK_H + TRACK_H / 2;
 			return;
@@ -375,12 +375,12 @@ function keyPressed(evt) {
 				new Notification('Need portal key!', 'lightgreen');
 				return;
 			}
-			var portalIndex = 0;
+			let portalIndex = 0;
 			while (trackGrid[portalIndex] != GREEN_PORTAL_IN || portalIndex == index) {
 				portalIndex++;
 			}
-			var row = getRow(portalIndex);
-			var col = getCol(portalIndex);
+			let row = getRow(portalIndex);
+			let col = getCol(portalIndex);
 			warrior.x = col * TRACK_W + TRACK_W / 2;
 			warrior.y = row * TRACK_H + TRACK_H / 2;
 			return;
@@ -401,7 +401,7 @@ function keyPressed(evt) {
 					walkingSound.pause();
 					warrior.talkingToNPC = true;
 					warrior.currentNPC = currentNPC;
-					var currQuest = warrior.currentNPC.quests[warrior.currentNPC.currentQuestNum];
+					let currQuest = warrior.currentNPC.quests[warrior.currentNPC.currentQuestNum];
 					if (currQuest && !currQuest.givenQuest && !currQuest.checkPrerequisites()) {
 						showingQuestNotReady = true; //change to showingQuestsUnavailable
 					} else if (currQuest?.givenQuest && !currQuest.checkConditionLists()) {
@@ -441,7 +441,7 @@ function keyPressed(evt) {
 			warrior.currentNPC = null;
 			return;
 		} else if (warrior.talkingToNPC && !showingQuestFinish && !showingQuestIncomplete) {
-			var currQuest = warrior.currentNPC.quests[warrior.currentNPC.currentQuestNum];
+			let currQuest = warrior.currentNPC.quests[warrior.currentNPC.currentQuestNum];
 			warrior.questDialogueIndex += 1;
 			if (warrior.questDialogueIndex == currQuest.story.length) {
 				currQuest.givenQuest = true;
@@ -458,7 +458,7 @@ function keyPressed(evt) {
 
 		if (!warrior.inChest) {
 			var chestCounter = 0;
-			for (var i = 0; i < TRACK_COLS * TRACK_ROWS; i++) {
+			for (let i = 0; i < TRACK_COLS * TRACK_ROWS; i++) {
 				if (trackGrid[i] == CHEST && isAdjacent(chests[chestCounter], warrior, 1)) {
 					warrior.currentChest = chests[chestCounter];
 					if (warrior.currentChest.isLocked && warrior.keys != 0) {
@@ -487,7 +487,7 @@ function keyPressed(evt) {
 		}
 		if (!warrior.shopping) {
 			var shopCounter = 0;
-			for (var i = 0; i < TRACK_COLS * TRACK_ROWS; i++) {
+			for (let i = 0; i < TRACK_COLS * TRACK_ROWS; i++) {
 				if (
 					(trackGrid[i] == SHOP ||
 						trackGrid[i] == BLACKSMITH ||

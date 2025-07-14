@@ -67,21 +67,22 @@ function handleSliderMove(evt) {
 
 	mouseX = evt.clientX - rect.left - root.scrollLeft;
 	mouseY = evt.clientY - rect.top - root.scrollTop;
+	var newPos; // Declare once at function scope
 
 	if (slidingMusic) {
-		var newPos = mouseX - GC.SLIDER_X;
+		newPos = mouseX - GC.SLIDER_X;
 		musicLevel = newPos / GC.SLIDER_LENGTH;
 		musicLevel = keepInBounds(musicLevel);
 	}
 
 	if (slidingSound) {
-		var newPos = mouseX - GC.SLIDER_X;
+		newPos = mouseX - GC.SLIDER_X;
 		soundLevel = newPos / GC.SLIDER_LENGTH;
 		soundLevel = keepInBounds(soundLevel);
 	}
 
 	if (slidingDifficulty) {
-		var newPos = mouseX - GC.SLIDER_X;
+		newPos = mouseX - GC.SLIDER_X;
 		gameDifficulty = newPos / GC.SLIDER_LENGTH;
 		gameDifficulty = keepInBounds(gameDifficulty) * (maxGameDifficulty - minGameDifficulty) + minGameDifficulty;
 	}
@@ -111,9 +112,11 @@ function handleSliderInput(evt) {
 	var closeEnoughDiffY = Math.abs(mouseY - GC.DIFF_SLIDER_Y) <= GC.SLIDER_RADIUS * 2;
 	var closeEnoughDiffX = Math.abs(mouseX - difficultySliderPosX) <= GC.SLIDER_RADIUS;
 
+	var newPos; // Declare once for this function
+
 	if (closeEnoughMusicY) {
 		if (!closeEnoughMusicX) {
-			var newPos = mouseX - GC.SLIDER_X;
+			newPos = mouseX - GC.SLIDER_X;
 			musicLevel = newPos / GC.SLIDER_LENGTH;
 			musicLevel = keepInBounds(musicLevel);
 		} else {
@@ -123,7 +126,7 @@ function handleSliderInput(evt) {
 
 	if (closeEnoughSoundY) {
 		if (!closeEnoughSoundX) {
-			var newPos = mouseX - GC.SLIDER_X;
+			const newPos = mouseX - GC.SLIDER_X;
 			soundLevel = newPos / GC.SLIDER_LENGTH;
 			soundLevel = keepInBounds(soundLevel);
 		} else {
@@ -133,7 +136,7 @@ function handleSliderInput(evt) {
 
 	if (closeEnoughDiffY) {
 		if (!closeEnoughDiffX) {
-			var newPos = mouseX - GC.SLIDER_X;
+			const newPos = mouseX - GC.SLIDER_X;
 			gameDifficulty = newPos / GC.SLIDER_LENGTH;
 			gameDifficulty = keepInBounds(gameDifficulty) * (maxGameDifficulty - minGameDifficulty) + minGameDifficulty;
 		} else {

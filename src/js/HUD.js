@@ -12,9 +12,11 @@ var canvas = window.canvas;
 var ctx = window.ctx;
 
 export function handleKeyPressHUD(evt) {
+	var index, newSpellIndex; // Declare once at function scope
+
 	if (evt.keyCode == KEY_LEFT_ARROW) {
-		var index = warrior.spellOptions.elements.indexOf(warrior.currentSpell);
-		var newSpellIndex = (index - 1) % warrior.spellOptions.size();
+		index = warrior.spellOptions.elements.indexOf(warrior.currentSpell);
+		newSpellIndex = (index - 1) % warrior.spellOptions.size();
 		if (newSpellIndex == -1) {
 			newSpellIndex = warrior.spellOptions.size() - 1;
 		}
@@ -23,15 +25,15 @@ export function handleKeyPressHUD(evt) {
 		return;
 	}
 	if (evt.keyCode == KEY_RIGHT_ARROW) {
-		var index = warrior.spellOptions.elements.indexOf(warrior.currentSpell);
-		var newSpellIndex = (index + 1) % warrior.spellOptions.size();
+		index = warrior.spellOptions.elements.indexOf(warrior.currentSpell);
+		newSpellIndex = (index + 1) % warrior.spellOptions.size();
 		warrior.currentSpell = warrior.spellOptions.getElemAtIndex(newSpellIndex);
 		warrior.setValuesFromInventory();
 		return;
 	}
 	var numEntered = evt.keyCode - 48;
 	if (numEntered >= 0 && numEntered <= 9) {
-		var index = (numEntered + 9) % 10;
+		index = (numEntered + 9) % 10;
 		console.log(`spell #${index}`);
 		if (index < warrior.spellOptions.size()) {
 			warrior.currentSpell = warrior.spellOptions.getElemAtIndex(index);

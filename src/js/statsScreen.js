@@ -87,8 +87,8 @@ function findSelectedSpell(spell, mouseX, mouseY) {
 		return true;
 	}
 	// todo: fix
-	for (var i = 0; i < spell.prerequisites.length; ) {
-		var prereq = spell.prerequisites[i];
+	for (let i = 0; i < spell.prerequisites.length; ) {
+		const prereq = spell.prerequisites[i];
 		return findSelectedSpell(prereq[0], mouseX, mouseY);
 	}
 }
@@ -134,8 +134,8 @@ function findSelectedAura(aura, mouseX, mouseY) {
 		return true;
 	}
 	// todo: fix
-	for (var i = 0; i < aura.prerequisites.length; ) {
-		var prereq = aura.prerequisites[i];
+	for (let i = 0; i < aura.prerequisites.length; ) {
+		const prereq = aura.prerequisites[i];
 		return findSelectedAura(prereq[0], mouseX, mouseY);
 	}
 }
@@ -228,8 +228,8 @@ function handleSpellsAreaClicks(mouseX, mouseY) {
 			}
 		}
 	} else if (skillsPagesArray[skillsToShowIndex] == 'spells') {
-		for (var i = 0; i < 3; i++) {
-			var worked = findSelectedSpell(warrior.allSpells[warrior.allSpells.length - 1 - i], mouseX, mouseY);
+		for (let i = 0; i < 3; i++) {
+			const worked = findSelectedSpell(warrior.allSpells[warrior.allSpells.length - 1 - i], mouseX, mouseY);
 			if (worked) {
 				return;
 			}
@@ -438,7 +438,7 @@ function showSpellsScreen() {
 			drawAuraAndPrerequisites(warrior.allAuras[warrior.allAuras.length - 1 - i]);
 		}
 	} else if (skillsPagesArray[skillsToShowIndex] == 'spells') {
-		for (var i = 0; i < 3; i++) {
+		for (let i = 0; i < 3; i++) {
 			drawSpellAndPrerequisites(warrior.allSpells[warrior.allSpells.length - 1 - i]);
 		}
 	}

@@ -342,11 +342,12 @@ export function charClass(className) {
 		var soundCheckerY = this.y;
 		var nextX = this.x;
 		var nextY = this.y;
+		var i, j, k; // Declare loop variables once
 
 		var currentIndex = getIndexFromXY(this.x, this.y);
 
 		var coinsSize = coins.size();
-		for (var i = 0; i < coinsSize; i++) {
+		for (i = 0; i < coinsSize; i++) {
 			var coin = coins.getElemAtIndex(i);
 			if (isAdjacentXY(this, coin, 15, 15)) {
 				this.numCoins += coin.value;
@@ -406,15 +407,15 @@ export function charClass(className) {
 			this.takeDamage(0.01);
 		}
 
-		for (var i = 0; i < currentLevel.questItemsArray.length; i++) {
+		for (i = 0; i < currentLevel.questItemsArray.length; i++) {
 			var questItem = currentLevel.questItemsArray[i];
 			if (!questItem.pickedUp && Math.abs(nextX - questItem.x) < 30 && Math.abs(nextY - questItem.y) < 30) {
 				warrior.questBag.push(questItem);
 				questItem.pickedUp = true;
 				new Notification('Picked up quest item!', '#BA6FE8');
-				for (var j = 0; j < warrior.quests.length; j++) {
+				for (j = 0; j < warrior.quests.length; j++) {
 					var conditions = warrior.quests[j].conditionList;
-					for (var k = 0; k < conditions.length; k++) {
+					for (k = 0; k < conditions.length; k++) {
 						if (conditions[k].name == questItem.name) {
 							conditions[k].reduceCounter(1);
 						}
@@ -425,7 +426,7 @@ export function charClass(className) {
 
 		if (gameMode == 'story') {
 			if (currentArea.next != null) {
-				for (var i = 0; i < currentArea.next.trackCodes.length; i++) {
+				for (i = 0; i < currentArea.next.trackCodes.length; i++) {
 					if (trackGrid[index] == currentArea.next.trackCodes[i]) {
 						loadArea(currentArea.next.areas[i]);
 						return;
@@ -435,7 +436,7 @@ export function charClass(className) {
 		} else if (gameMode == 'random' && tileHere == TRACK_GOAL) {
 			var numBossesAlive = 0;
 			if (currentLevel.hasBoss) {
-				for (var i = 0; i < enemies.length; i++) {
+				for (i = 0; i < enemies.length; i++) {
 					if (enemies[i].isBoss && enemies[i].alive) {
 						numBossesAlive++;
 					}

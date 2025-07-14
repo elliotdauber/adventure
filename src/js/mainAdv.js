@@ -134,7 +134,7 @@ function drawStaticLoadingScreen() {
 	colorText('Loading...', canvas.width / 2 + 20, 80, '#E0E0E0');
 }
 
-function imageLoadingDoneStartGame() {
+export function imageLoadingDoneStartGame() {
 	// stopWorker();
 	gameLoading = false;
 	setInterval(updateAll, 1000 / fps);
@@ -173,17 +173,17 @@ function moveAll() {
 		enemies[i].move();
 	}
 	var projectilesSize = projectiles.size();
-	for (var i = 0; i < projectilesSize; i++) {
+	for (let i = 0; i < projectilesSize; i++) {
 		projectiles.getElemAtIndex(i).move();
 	}
-	for (var i = 0; i < coins.size(); i++) {
+	for (let i = 0; i < coins.size(); i++) {
 		var coin = coins.getElemAtIndex(i);
 		coin.move();
 	}
 	if (warrior.companion.alive && warrior.companion.currentProjectile != null) {
 		warrior.companion.currentProjectile.moveToEnemy(warrior.companion.target);
 	}
-	for (var i = 0; i < enemies.length; i++) enemies[i].attack(warrior);
+	for (let i = 0; i < enemies.length; i++) enemies[i].attack(warrior);
 	if (warrior.companion.alive) {
 		warrior.companion.move();
 		warrior.companion.attack();
@@ -216,11 +216,11 @@ function drawAll() {
 	drawTracks();
 	drawNPCs();
 	drawQuestItems();
-	for (var i = 0; i < enemies.length; i++) enemies[i].draw();
-	for (var i = 0; i < coins.size(); i++) coins.getElemAtIndex(i).draw();
+	for (let i = 0; i < enemies.length; i++) enemies[i].draw();
+	for (let i = 0; i < coins.size(); i++) coins.getElemAtIndex(i).draw();
 	warrior.draw();
 	var projectilesSize = projectiles.size();
-	for (var i = 0; i < projectilesSize; i++) projectiles.getElemAtIndex(i).draw(7);
+	for (let i = 0; i < projectilesSize; i++) projectiles.getElemAtIndex(i).draw(7);
 	if (warrior.companion.alive && warrior.companion.currentProjectile != null) {
 		warrior.companion.currentProjectile.draw(7);
 	}
@@ -244,10 +244,10 @@ function drawAll() {
 }
 
 export function resetProjectilesAndEnemies() {
-	for (var i = 0; i < projectiles.size(); i++) {
+	for (let i = 0; i < projectiles.size(); i++) {
 		delete projectiles[i];
 	}
-	for (var i = 0; i < enemies.length; i++) {
+	for (let i = 0; i < enemies.length; i++) {
 		delete enemies[i];
 	}
 	projectiles.clear();

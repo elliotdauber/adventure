@@ -205,8 +205,8 @@ function showQuestOptions() {
 		}
 	} else if (selectedQuestOption == 'Requirements') {
 		ctx.font = '25px Georgia';
-		for (var i = 0; i < selectedQuest.conditionList.length; i++) {
-			var currCondition = selectedQuest.conditionList[i];
+		for (let i = 0; i < selectedQuest.conditionList.length; i++) {
+			const currCondition = selectedQuest.conditionList[i];
 			drawImageRotatedScaled(
 				currCondition.pic,
 				GC.DISPLAY_BOX_X + 30,
@@ -256,8 +256,8 @@ function showQuestOptions() {
 			rowsMade++;
 		}
 		ctx.font = '15px Georgia';
-		for (var i = 0; i < selectedQuest.itemYield.length; i++) {
-			var item = selectedQuest.itemYield[i];
+		for (let i = 0; i < selectedQuest.itemYield.length; i++) {
+			const item = selectedQuest.itemYield[i];
 			drawImageRotatedScaled(
 				item.pic[warrior.class],
 				GC.DISPLAY_BOX_X + 30 + item.bagOffsetX,
@@ -693,24 +693,24 @@ function NPC(name) {
 	this.draw = function () {
 		drawImageRotated(this.pic, this.x, this.y, 0);
 		if (this.quests.length > 0) {
-			for (var i = 0; i < this.quests.length; i++) {
-				var quest = this.quests[i];
+			for (let i = 0; i < this.quests.length; i++) {
+				const quest = this.quests[i];
 				if (quest.givenQuest && !quest.checkConditionLists() && !quest.completed) {
 					this.exclamation = false;
 					this.question = false;
 					return;
 				}
 			}
-			for (var i = 0; i < this.quests.length; i++) {
-				var quest = this.quests[i];
+			for (let i = 0; i < this.quests.length; i++) {
+				const quest = this.quests[i];
 				if (quest.givenQuest && quest.checkConditionLists() && !quest.completed) {
 					drawImageRotatedScaled(questExclamationPic, this.x, this.y - 40, 0, 0.75);
 					this.exclamation = true;
 					return;
 				}
 			}
-			for (var i = 0; i < this.quests.length; i++) {
-				var quest = this.quests[i];
+			for (let i = 0; i < this.quests.length; i++) {
+				const quest = this.quests[i];
 				if (!quest.givenQuest && quest.checkPrerequisites()) {
 					drawImageRotatedScaled(questQuestionPic, this.x, this.y - 40, 0, 0.75);
 					this.question = true;

@@ -206,7 +206,7 @@ export function handleMousemoveOpeningScreen(evt) {
 
 function setCompanionStats() {
 	if (characterChoice == 'Brute') {
-		var newCompanion = new companionClass(warrior)
+		const newCompanion = new companionClass(warrior)
 			.setSpeed(3)
 			.setAttackRate(1000)
 			.setAttackSpeed(3)
@@ -218,7 +218,7 @@ function setCompanionStats() {
 			.setProjectileColor('orange');
 		warrior.companion = newCompanion;
 	} else if (characterChoice == 'Wizard') {
-		var newCompanion = new companionClass(warrior)
+		const newCompanion = new companionClass(warrior)
 			.setSpeed(5)
 			.setAttackRate(600)
 			.setAttackSpeed(4)
@@ -230,7 +230,7 @@ function setCompanionStats() {
 			.setProjectileColor('blue');
 		warrior.companion = newCompanion;
 	} else if (characterChoice == 'Nerd') {
-		var newCompanion = new companionClass(warrior)
+		const newCompanion = new companionClass(warrior)
 			.setSpeed(6)
 			.setAttackRate(250)
 			.setAttackSpeed(6)
@@ -246,7 +246,7 @@ function setCompanionStats() {
 
 export function setCharacterStats() {
 	if (characterChoice == 'Brute') {
-		var newWarrior = new charClass('Brute')
+		const newWarrior = new charClass('Brute')
 			.setSpeed(5)
 			.setAttackRate(1000)
 			.setDamage(4)
@@ -260,7 +260,7 @@ export function setCharacterStats() {
 		warrior = newWarrior;
 		setCompanionStats();
 	} else if (characterChoice == 'Wizard') {
-		var newWarrior = new charClass('Wizard')
+		const newWarrior = new charClass('Wizard')
 			.setSpeed(8)
 			.setAttackRate(500)
 			.setDamage(2)
@@ -274,7 +274,7 @@ export function setCharacterStats() {
 		warrior = newWarrior;
 		setCompanionStats();
 	} else if (characterChoice == 'Nerd') {
-		var newWarrior = new charClass('Nerd')
+		const newWarrior = new charClass('Nerd')
 			.setSpeed(5)
 			.setAttackRate(600)
 			.setDamage(1)

@@ -21,9 +21,10 @@ export function cameraFollow() {
 
 	var distFromCameraFocusX = Math.abs(warrior.x - cameraFocusCenterX);
 	var distFromCameraFocusY = Math.abs(warrior.y - cameraFocusCenterY);
+	var scalar; // Declare once at function scope
 
 	if (distFromCameraFocusX > DIST_FROM_CENTER_X) {
-		var scalar = 1;
+		scalar = 1;
 		if (distFromCameraFocusX > 350) {
 			scalar = 20;
 		}
@@ -35,7 +36,7 @@ export function cameraFollow() {
 	}
 
 	if (distFromCameraFocusY > DIST_FROM_CENTER_Y) {
-		var scalar = 1;
+		scalar = 1;
 		if (distFromCameraFocusY > 200) {
 			scalar = 20;
 		}

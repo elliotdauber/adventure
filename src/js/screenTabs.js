@@ -69,7 +69,7 @@ export function drawScreenTabs() {
 		}
 		ctx.save();
 		ctx.translate(camPanX, camPanY);
-		var lastFont = ctx.font;
+		lastFont = ctx.font;
 		ctx.font = '15px Georgia';
 		colorRect(GC.INV_TAB_X, GC.ALL_TABS_Y, GC.ALL_TABS_W, GC.ALL_TABS_H, invTabColor);
 		colorText('Inventory (V)', GC.INV_TAB_X + 35, GC.ALL_TABS_Y + 17, '#E0E0E0');

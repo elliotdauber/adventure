@@ -40,11 +40,11 @@ import {
 	PORTAL_KEY,
 	TRACK_H,
 	TRACK_W,
+	getIndexFromXY,
 } from './map.js';
 import { currentLevel } from './mainAdv.js';
 import { trackPics } from './imageLoadingAdv.js';
-import { getIndexFromXY, TRACK_ROAD, TRACK_WALL } from './map.js';
-import { spawnGhosts, spawnZombies, spawnSpiders, spawnBombBoss } from './enemies.js';
+import { spawnBombBoss } from './enemies.js';
 import { allLevelsArray } from './areaClass.js';
 import { ALL_LEVELS_COLS, ALL_LEVELS_ROWS } from './allLevels.js';
 
@@ -505,7 +505,7 @@ export function levelMaker(template, cols, rows) {
 				minExitsReached = 1; //maybe change this
 			}
 			var numInvalid = 0;
-			for (var i = 0; i < output.length; i++) {
+			for (let i = 0; i < output.length; i++) {
 				if (output[i] != null && output[i] < minExitsReached) {
 					numInvalid++;
 				}
@@ -515,8 +515,8 @@ export function levelMaker(template, cols, rows) {
 			var foundInvalid = false;
 			if (!(northIndex == -1 && southIndex == -1 && eastIndex == -1 && westIndex == -1)) {
 				//this if statement is mostly for gridMaker, as theres no exits in the random levels
-				for (var i = 1; i < 8; i++) {
-					for (var j = 1; j < 8; j++) {
+				for (let i = 1; i < 8; i++) {
+					for (let j = 1; j < 8; j++) {
 						var index = Math.round(this.getIndex((i * this.cols) / 8, (j * this.rows) / 8));
 						if (opaqueTiles.indexOf(this.grid[index]) == -1 && this.findReachableExits(index, 0, []) < 1) {
 							foundInvalid = true;
@@ -870,8 +870,6 @@ function randomLevelTest() {
 	drawRandomLevel(randomLevel.grid);
 }
 
-var randomLevelsArray = [];
-
 function randomLevelsArrayTest() {
 	makeRandomLevelsArray(9);
 	var num = 8;
@@ -894,7 +892,7 @@ function findFreeSpace(gridArray) {
 	}
 }
 
-function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, QuestItemsArray) {
+export function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, QuestItemsArray) {
 	if (arguments.length > 1) {
 		makeRandomLevelsArray(numLevels, bossLevel);
 	} else {
@@ -904,15 +902,15 @@ function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, QuestItemsAr
 	var startIndex = randomInt(0, numLevels - 1);
 	var pinkPortalKeyIndex = randomInt(0, numLevels - 1);
 	var greenPortalKeyIndex = randomInt(0, numLevels - 1);
-	for (var i = 0; i < NPCArray.length; i++) {
+	for (let i = 0; i < NPCArray.length; i++) {
 		NPCArray[i].randomLevelNumber = randomInt(0, numLevels - 1);
 	}
-	for (var i = 0; i < QuestItemsArray.length; i++) {
+	for (let i = 0; i < QuestItemsArray.length; i++) {
 		QuestItemsArray[i].randomLevelNumber = randomInt(0, numLevels - 1);
 	}
 
 	var levelHereCounter = 0;
-	for (var i = 0; i < randomLevelsArray.length; i++) {
+	for (let i = 0; i < randomLevelsArray.length; i++) {
 		if (randomLevelsArray[i] != null) {
 			var randomNPCs = [];
 			var randomQuestItems = [];
@@ -944,7 +942,7 @@ function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, QuestItemsAr
 							NPCArray[j].randomLevelNumber++;
 						}
 					} else {
-						var randomCoords = findFreeSpace(randomLevelsArray[i].grid);
+						randomCoords = findFreeSpace(randomLevelsArray[i].grid);
 						NPCArray[j].x = randomCoords.x;
 						NPCArray[j].y = randomCoords.y;
 						randomNPCs.push(NPCArray[j]);
@@ -952,15 +950,15 @@ function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, QuestItemsAr
 				}
 			}
 
-			for (var j = 0; j < QuestItemsArray.length; j++) {
+			for (j = 0; j < QuestItemsArray.length; j++) {
 				if (QuestItemsArray[j].randomLevelNumber == levelHereCounter) {
 					if (randomLevelsArray[i].hasBoss) {
 						if (levelHereCounter == numLevels) {
-							var lastLevelIndex = i - 1;
+							lastLevelIndex = i - 1;
 							while (!allLevelsArray[lastLevelIndex]) {
 								lastLevelIndex--;
 							}
-							var randomCoords = findFreeSpace(allLevelsArray[lastLevelIndex].mapArray);
+							randomCoords = findFreeSpace(allLevelsArray[lastLevelIndex].mapArray);
 							QuestItemsArray[j].x = randomCoords.x;
 							QuestItemsArray[j].y = randomCoords.y;
 							QuestItemsArray[lastLevelIndex].QuestItemsArray.push(QuestItemsArray[j]);
@@ -968,7 +966,7 @@ function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, QuestItemsAr
 							QuestItemsArray[j].randomLevelNumber++;
 						}
 					} else {
-						var randomCoords = findFreeSpace(randomLevelsArray[i].grid);
+						randomCoords = findFreeSpace(randomLevelsArray[i].grid);
 						QuestItemsArray[j].x = randomCoords.x;
 						QuestItemsArray[j].y = randomCoords.y;
 						randomQuestItems.push(QuestItemsArray[j]);
@@ -990,7 +988,7 @@ function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, QuestItemsAr
 			if (startIndex == levelHereCounter) {
 				if (randomLevelsArray[i].hasBoss) {
 					if (levelHereCounter == numLevels) {
-						var lastLevelIndex = i - 1;
+						lastLevelIndex = i - 1;
 						while (!allLevelsArray[lastLevelIndex]) {
 							lastLevelIndex--;
 						}
@@ -1225,8 +1223,8 @@ function checkRandomLevelsArray(numLevels) {
 
 function makeRandomLevelsArrayHelper(numLevels) {
 	randomLevelsArray = [];
-	for (var i = 0; i < numLevels; i++) {
-		var newRandomLevel = new levelMaker(templateExtraLarge, EXTRA_LARGE_TEMPLATE_COLS, EXTRA_LARGE_TEMPLATE_ROWS);
+	for (let i = 0; i < numLevels; i++) {
+		const newRandomLevel = new levelMaker(templateExtraLarge, EXTRA_LARGE_TEMPLATE_COLS, EXTRA_LARGE_TEMPLATE_ROWS);
 		randomLevelsArray.push(newRandomLevel);
 	}
 	//array now populated with empty levels, still need to call makeLevel
@@ -1245,13 +1243,13 @@ function makeRandomLevelsArrayHelper(numLevels) {
 	ALL_LEVELS_COLS = gridCols;
 	ALL_LEVELS_ROWS = gridRows;
 
-	for (var i = numLevels; i < gridTotal; i++) {
+	for (let i = numLevels; i < gridTotal; i++) {
 		randomLevelsArray.push(null); //find a way to put this in a random spot?
 	}
 	randomizeArray(randomLevelsArray, 100);
 	//now array has dimensions, and null where there is no object
 	var linksMade = 0;
-	for (var i = 0; i < randomLevelsArray.length; i++) {
+	for (let i = 0; i < randomLevelsArray.length; i++) {
 		var curr = randomLevelsArray[i];
 		if (curr != null) {
 			var col = i % gridCols;

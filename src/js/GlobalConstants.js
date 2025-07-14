@@ -1,7 +1,6 @@
 import { TRACK_COLS } from './map.js';
 import { allGems } from './gem.js';
 import { allItems } from './item.js';
-import { TRACK_COLS } from './map.js';
 
 // Global variables from window
 var canvas = window.canvas;

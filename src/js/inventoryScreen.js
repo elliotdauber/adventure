@@ -32,8 +32,8 @@ var showingInventory = false;
 
 export var selectedInvItem = null;
 
-const unselectedInvColor = '#E0E0E0';
-const selectedInvColor = 'coral';
+export const unselectedInvColor = '#E0E0E0';
+export const selectedInvColor = 'coral';
 
 var helmetColor = unselectedInvColor;
 var armorColor = unselectedInvColor;
@@ -189,12 +189,12 @@ export function handleMouseclickInventoryScreen(evt) {
 		selectedItem = null;
 		warrior.numBagItems--;
 	} else if (mouseInBounds(mouseX, mouseY, GC.DROP_X, GC.DROP_Y, GC.DROP_W, GC.DROP_H) && selectedItem != null) {
-		var index = selectedItemCol + selectedItemRow * GC.BAG_ROW_SLOTS;
+		const index = selectedItemCol + selectedItemRow * GC.BAG_ROW_SLOTS;
 		warrior.bag.splice(index, 1);
 		selectedItem = null;
 		warrior.numBagItems--;
 	} else if (warrior.shopping && mouseInBounds(mouseX, mouseY, GC.SELL_X, GC.SELL_Y, GC.SELL_W, GC.SELL_H)) {
-		var index = selectedItemCol + selectedItemRow * GC.BAG_ROW_SLOTS;
+		const index = selectedItemCol + selectedItemRow * GC.BAG_ROW_SLOTS;
 		warrior.bag.splice(index, 1);
 		warrior.exp += selectedItem.cost / 2;
 		selectedItem = null;
@@ -209,7 +209,7 @@ export function handleMouseclickInventoryScreen(evt) {
 		var canUse = conditionCheck();
 		if (canUse) {
 			selectedItem.effectFunction(selectedItem);
-			var index = selectedItemCol + selectedItemRow * GC.BAG_ROW_SLOTS;
+			const index = selectedItemCol + selectedItemRow * GC.BAG_ROW_SLOTS;
 			warrior.bag.splice(index, 1);
 			selectedItem = null;
 			warrior.numBagItems--;
@@ -231,7 +231,7 @@ export function handleMouseclickInventoryScreen(evt) {
 		}
 		if (mouseInBounds(mouseX, mouseY, GC.BAG_X, GC.BAG_Y, GC.BAG_LENGTH, GC.BAG_HEIGHT)) {
 			var selected = getBagItemUnderMouse(mouseX, mouseY);
-			var index = getItemIndexUnderMouse(
+			const index = getItemIndexUnderMouse(
 				mouseX,
 				mouseY,
 				GC.BAG_X,
@@ -671,7 +671,7 @@ function showGemSlots(itemToShow) {
 		colorRect(GC.GEM_BOX_X, y, GC.GEM_BOX_W, GC.GEM_BOX_H, '#E0E0E0');
 		if (i < itemToShow.gemsLength) {
 			console.log(`showing ${itemToShow}`);
-			var gem = itemToShow.gems[i];
+			gem = itemToShow.gems[i];
 			drawImageRotatedScaled(
 				gem.pic[warrior.class],
 				GC.GEM_BOX_X + GC.GEM_BOX_W / 2,
@@ -683,7 +683,7 @@ function showGemSlots(itemToShow) {
 	}
 }
 
-function determineItemTierColor(item) {
+export function determineItemTierColor(item) {
 	var numEffects = item.effectFunctions.length;
 	if (numEffects == 0) {
 		return commonItemColor;
