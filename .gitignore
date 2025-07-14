@@ -1,1 +1,8 @@
 .DS_Store
+# Biome
+.biome/
+
+node_modules/
+
+dist/
+
