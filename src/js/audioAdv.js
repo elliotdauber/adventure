@@ -49,7 +49,7 @@ export function keepInBounds(slider) {
 	return slider;
 }
 
-function handleSliderUp(_evt) {
+export function handleSliderUp(_evt) {
 	//mouseup event
 	if (slidingMusic) {
 		slidingMusic = false;
@@ -60,7 +60,7 @@ function handleSliderUp(_evt) {
 	}
 }
 
-function handleSliderMove(evt) {
+export function handleSliderMove(evt) {
 	//mousemove event
 	var rect = canvas.getBoundingClientRect();
 	var root = document.documentElement;
@@ -89,7 +89,7 @@ function handleSliderMove(evt) {
 	setAudioFromSliders();
 }
 
-function handleSliderInput(evt) {
+export function handleSliderInput(evt) {
 	//mousedown event
 	var rect = canvas.getBoundingClientRect();
 	var root = document.documentElement;

@@ -19,7 +19,7 @@ var mapTabColor;
 var questsTabColor;
 var shopTabColor;
 
-function handleTabClicks(mouseX, mouseY) {
+export function handleTabClicks(mouseX, mouseY) {
 	if (mouseInBounds(mouseX, mouseY, GC.INV_TAB_X, GC.ALL_TABS_Y, GC.ALL_TABS_W, GC.ALL_TABS_H)) {
 		selectedTab = 'inventory';
 	}

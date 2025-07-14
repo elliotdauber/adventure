@@ -328,7 +328,7 @@ export function handleInventoryScreenMouse(evt) {
 	}
 }
 
-function drawBagItems() {
+export function drawBagItems() {
 	let rowCounter = 0;
 	for (var i = 0; i < warrior.numBagItems; i++) {
 		var item = warrior.bag[i];

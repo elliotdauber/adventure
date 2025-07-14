@@ -5,7 +5,7 @@ import { camPanX, camPanY } from './cameraPan.js';
 import { mouseOverHUD, KEY_LEFT_ARROW, KEY_RIGHT_ARROW } from './inputAdv.js';
 import { HUD, portalKeyCounter, greenPortalKeyCounter } from './imageLoadingAdv.js';
 import { getIndexFromXY, TRACK_COLS, TRACK_ROWS } from './map.js';
-import { currentPowerups, getItem, consumables, numPowerups, outputCtx } from './item.js';
+import { currentPowerups, getItem, consumables, numPowerups } from './item.js';
 
 // Global variables from window
 var canvas = window.canvas;
@@ -107,17 +107,17 @@ function drawKeys() {
 	ctx.font = lastFont;
 }
 
-function drawPowerupCountdowns() {
-	//not used right now, find a place on screen to put countdowns, or remove them!
-	for (var i = 0; i < numPowerups; i++) {
-		var powerup = currentPowerups[i];
-		console.log(`time left${powerup.timeLeft}`);
-		var x = 850 + i * 50;
-		drawImageRotatedScaled(powerup.pic, x, GC.POWERUP_Y, 0, 0.5, outputCtx);
-		colorRect(x - 20, GC.POWERUP_Y + 15, 40, 5, 'black', outputCtx);
-		colorRect(x - 20, GC.POWERUP_Y + 15, 40 * (powerup.timeLeft / powerup.maxTime), 5, 'green', outputCtx);
-	}
-}
+// function drawPowerupCountdowns() {
+// 	//not used right now, find a place on screen to put countdowns, or remove them!
+// 	for (var i = 0; i < numPowerups; i++) {
+// 		var powerup = currentPowerups[i];
+// 		console.log(`time left${powerup.timeLeft}`);
+// 		var x = 850 + i * 50;
+// 		drawImageRotatedScaled(powerup.pic, x, GC.POWERUP_Y, 0, 0.5, outputCtx);
+// 		colorRect(x - 20, GC.POWERUP_Y + 15, 40, 5, 'black', outputCtx);
+// 		colorRect(x - 20, GC.POWERUP_Y + 15, 40 * (powerup.timeLeft / powerup.maxTime), 5, 'green', outputCtx);
+// 	}
+// }
 
 function drawHealth() {
 	colorCirclePartial(120 + 90, canvas.height - 12 - 90, 90, warrior.health / warrior.maxHealth, '#c62828');
