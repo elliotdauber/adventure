@@ -65,6 +65,7 @@ export function runGame() {
 
 	//runVectorTests();
 	// setOpeningScreenConstants();
+	initializeWarrior();
 	showCharacterChoiceScreen();
 
 	// fetch('https://xhbs3fz8r5.execute-api.us-west-1.amazonaws.com/dev/player?username=elliot&password=wmtpai2001!', {

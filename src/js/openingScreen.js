@@ -2,7 +2,7 @@ import { charClass } from './character.js';
 import { companionClass } from './companion.js';
 import { colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
 import { OSC } from './GlobalConstants.js';
-import { gameLoading, warrior, gameMode, gameStarted } from './GameState.js';
+import { gameLoading, warrior, gameMode, gameStarted, setWarrior } from './GameState.js';
 import { mouseInBounds } from './inventoryScreen.js';
 import {
 	bruteFace,
@@ -256,7 +256,7 @@ export function setCharacterStats() {
 			// .setBag(consumables[1])
 			.setFacePic(bruteFace)
 			.setInvValues();
-		warrior = newWarrior;
+		setWarrior(newWarrior);
 		setCompanionStats();
 	} else if (characterChoice == 'Wizard') {
 		const newWarrior = new charClass('Wizard')
@@ -270,7 +270,7 @@ export function setCharacterStats() {
 			// .setBag(weapons[2])
 			.setFacePic(wizardFace)
 			.setInvValues();
-		warrior = newWarrior;
+		setWarrior(newWarrior);
 		setCompanionStats();
 	} else if (characterChoice == 'Nerd') {
 		const newWarrior = new charClass('Nerd')
@@ -284,7 +284,7 @@ export function setCharacterStats() {
 			// .setBag(consumables[3])
 			.setFacePic(nerdFace)
 			.setInvValues();
-		warrior = newWarrior;
+		setWarrior(newWarrior);
 		setCompanionStats();
 	}
 }

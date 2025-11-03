@@ -382,6 +382,8 @@ export function setOpeningScreenConstants() {
 	OSC.DOWN_LEVEL_X = OSC.NUM_LEVELS_BUTTON_X - 30;
 	OSC.UP_LEVEL_X = OSC.NUM_LEVELS_BUTTON_X + OSC.NUM_LEVELS_BUTTON_W + 30;
 	OSC.LEVEL_BUTTONS_Y = OSC.NUM_LEVELS_BUTTON_Y + OSC.NUM_LEVELS_BUTTON_H / 2;
+	
+	return OSC;
 }
 
 export const GC = setGlobalConstants();

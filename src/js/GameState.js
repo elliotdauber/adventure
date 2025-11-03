@@ -1,9 +1,5 @@
-// GameState.js - Centralized game state management
-// This module breaks circular dependencies by providing a single source of truth for game state
-
 import { Vector } from './Queue.js';
 
-// Game state variables - previously scattered across multiple files
 export var warrior = null; // Will be set by main game
 export var enemies = []; // Array of enemy objects
 export var projectiles = new Vector(); // Vector of projectile objects
@@ -32,7 +28,6 @@ export var showingLoseScreen = false;
 export var showingWinScreen = false;
 export var mouseOverHUD = false;
 
-// Functions to update game state (avoiding direct mutation from other modules)
 export function setWarrior(newWarrior) {
     warrior = newWarrior;
 }
