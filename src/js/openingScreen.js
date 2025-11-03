@@ -2,7 +2,7 @@ import { charClass } from './character.js';
 import { companionClass } from './companion.js';
 import { colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
 import { OSC } from './GlobalConstants.js';
-import { gameLoading, warrior, gameMode, gameStarted, setWarrior } from './GameState.js';
+import { gameLoading, warrior, gameMode, gameStarted, setWarrior, setGameLoading, setGameStarted } from './GameState.js';
 import { mouseInBounds } from './inventoryScreen.js';
 import {
 	bruteFace,
@@ -155,22 +155,22 @@ export function handleMouseClickOpeningScreen(evt) {
 	if (mouseInBounds(mouseX, mouseY, BRUTE_X, ALL_Y, ALL_W, ALL_H)) {
 		characterChoice = 'Brute';
 		setCharacterStats();
-		gameLoading = true;
-		gameStarted = true;
+		setGameLoading(true);
+		setGameStarted(true);
 		return;
 	}
 	if (mouseInBounds(mouseX, mouseY, WIZARD_X, ALL_Y, ALL_W, ALL_H)) {
 		characterChoice = 'Wizard';
 		setCharacterStats();
-		gameLoading = true;
-		gameStarted = true;
+		setGameLoading(true);
+		setGameStarted(true);
 		return;
 	}
 	if (mouseInBounds(mouseX, mouseY, NERD_X, ALL_Y, ALL_W, ALL_H)) {
 		characterChoice = 'Nerd';
 		setCharacterStats();
-		gameLoading = true;
-		gameStarted = true;
+		setGameLoading(true);
+		setGameStarted(true);
 		return;
 	}
 }

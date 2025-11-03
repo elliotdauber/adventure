@@ -2,9 +2,10 @@
 import { 
     warrior, enemies, projectiles, currentLevel, paused, gamePaused, gameStarted, 
     gameLoading, levelLoading, fps, gameMode, notification,
-    setWarrior
+    setWarrior,
+	setGameLoading
 } from './GameState.js';
-import { GC } from './Constants.js';
+import { GC, setItemArrays } from './GlobalConstants.js';
 import { charClass } from './character.js';
 import { colorRect, colorText, colorCircle } from './graphicsCommon.js';
 import { drawTracks } from './map.js';
@@ -28,6 +29,8 @@ import { showingMinimap } from './settings.js';
 import { loadLevel } from './levelClass.js';
 import { coins } from './coin.js';
 import { lightningBouncingSpell, lightningSpell, lightningRadialSpell } from './lightningBouncingSpell.js';
+import { allItems } from './item.js';
+import { allGems } from './gem.js';
 
 const canvas = window.canvas;
 const ctx = window.ctx;
@@ -65,6 +68,7 @@ export function runGame() {
 
 	//runVectorTests();
 	// setOpeningScreenConstants();
+	setItemArrays(allItems, allGems);
 	initializeWarrior();
 	showCharacterChoiceScreen();
 
@@ -136,7 +140,7 @@ function drawStaticLoadingScreen() {
 
 function imageLoadingDoneStartGame() {
 	// stopWorker();
-	gameLoading = false;
+	setGameLoading(false);
 	setInterval(updateAll, 1000 / fps);
 	setupInput();
 	if (gameMode == 'story') {

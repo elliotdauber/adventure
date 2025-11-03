@@ -1,4 +1,4 @@
-import { warrior, enemies, currentLevel, resetProjectilesAndEnemies, levelLoading } from './GameState.js';
+import { warrior, enemies, currentLevel, resetProjectilesAndEnemies, setTrackGrid, setLevelLoading } from './GameState.js';
 import { colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
 import { GC } from './GlobalConstants.js';
 
@@ -15,7 +15,6 @@ import {
 	ZOMBIE_START,
 	SPIDER_START,
 	BOMB_BOSS_START,
-	TRACK_ROAD,
 	TELEPORT,
 	NORTH,
 	SOUTH,
@@ -30,16 +29,27 @@ import { chests } from './chest.js';
 import { shops } from './shop.js';
 import { spawnChests, spawnShops } from './levelSpawners.js';
 import { Notification } from './notifications.js';
-// ALL_LEVELS_COLS and ALL_LEVELS_ROWS moved to this file to break circular dependency
 import { colorRectOutline, mouseInBounds } from './inventoryScreen.js';
 import { charPic } from './imageLoadingAdv.js';
 import { camPanX, camPanY } from './cameraPan.js';
 
 export var spawn = 2;
 
+export function setSpawn(newSpawn) {
+	spawn = newSpawn;
+}
+
 // Level grid constants - moved here to break circular dependency with allLevels.js
-export var ALL_LEVELS_COLS = 4; //TODO: make these lowercase
-export var ALL_LEVELS_ROWS = 3;
+export var allLevelsCols = 4; //TODO: make these lowercase
+export var allLevelsRows = 3;
+
+export function setAllLevelsCols(newAllLevelsCols) {
+	allLevelsCols = newAllLevelsCols;
+}
+
+export function setAllLevelsRows(newAllLevelsRows) {
+	allLevelsRows = newAllLevelsRows;
+}
 
 // Theme constants moved to levelThemes.js to break circular dependency
 import { DUNGEON_THEME, FOREST_THEME, BEACH_THEME, MOON_THEME, THEME_SETTINGS_ARRAY } from './levelThemes.js';
@@ -62,22 +72,22 @@ export function linkLevels(array) {
 	for (var i = 0; i < array.length; i++) {
 		var curr = array[i];
 		if (curr != null) {
-			var col = i % ALL_LEVELS_COLS;
-			var row = Math.floor(i / ALL_LEVELS_COLS);
-			var indexNorth = i - ALL_LEVELS_COLS;
-			var indexSouth = i + ALL_LEVELS_COLS;
+			var col = i % allLevelsCols;
+			var row = Math.floor(i / allLevelsCols);
+			var indexNorth = i - allLevelsCols;
+			var indexSouth = i + allLevelsCols;
 			var indexEast = i + 1;
 			var indexWest = i - 1;
 			if (row != 0 && array[indexNorth] != null && curr.mapArray.indexOf(NORTH) != -1) {
 				curr.north = array[indexNorth];
 			}
-			if (row != ALL_LEVELS_ROWS - 1 && array[indexSouth] != null && curr.mapArray.indexOf(SOUTH) != -1) {
+			if (row != allLevelsRows - 1 && array[indexSouth] != null && curr.mapArray.indexOf(SOUTH) != -1) {
 				curr.south = array[indexSouth];
 			}
 			if (col != 0 && array[indexWest] != null && curr.mapArray.indexOf(WEST) != -1) {
 				curr.west = array[indexWest];
 			}
-			if (col != ALL_LEVELS_COLS - 1 && array[indexEast] != null && curr.mapArray.indexOf(EAST) != -1) {
+			if (col != allLevelsCols - 1 && array[indexEast] != null && curr.mapArray.indexOf(EAST) != -1) {
 				curr.east = array[indexEast];
 			}
 		}
@@ -110,8 +120,8 @@ function drawTeleportButton() {
 }
 
 function getMapAreaScalar(_array) {
-	var mapAreaScalarX = 4 / ALL_LEVELS_COLS;
-	var mapAreaScalarY = 3 / ALL_LEVELS_ROWS;
+	var mapAreaScalarX = 4 / allLevelsCols;
+	var mapAreaScalarY = 3 / allLevelsRows;
 	var mapAreaScalar = mapAreaScalarX;
 	if (mapAreaScalarY < mapAreaScalarX) {
 		mapAreaScalar = mapAreaScalarY;
@@ -130,8 +140,8 @@ export function showMap(array) {
 	GC.MAP_CONNECT_W *= mapAreaScalar;
 	GC.MAP_WALL_DIM *= mapAreaScalar;
 
-	var offsetX = (GC.MAP_AREA_W - (GC.MAP_LEVEL_W + GC.MAP_LEVEL_GAP) * ALL_LEVELS_COLS + GC.MAP_LEVEL_GAP) / 2;
-	var offsetY = (GC.MAP_AREA_H - (GC.MAP_LEVEL_H + GC.MAP_LEVEL_GAP) * ALL_LEVELS_ROWS + GC.MAP_LEVEL_GAP) / 2;
+	var offsetX = (GC.MAP_AREA_W - (GC.MAP_LEVEL_W + GC.MAP_LEVEL_GAP) * allLevelsCols + GC.MAP_LEVEL_GAP) / 2;
+	var offsetY = (GC.MAP_AREA_H - (GC.MAP_LEVEL_H + GC.MAP_LEVEL_GAP) * allLevelsRows + GC.MAP_LEVEL_GAP) / 2;
 
 	ctx.save();
 	ctx.translate(camPanX, camPanY);
@@ -143,9 +153,9 @@ export function showMap(array) {
 	for (var i = 0; i < array.length; i++) {
 		var curr = array[i];
 		if (curr != null) {
-			var col = i % ALL_LEVELS_COLS;
-			var row = Math.floor(i / ALL_LEVELS_COLS);
-			var indexNorth = i - ALL_LEVELS_COLS;
+			var col = i % allLevelsCols;
+			var row = Math.floor(i / allLevelsCols);
+			var indexNorth = i - allLevelsCols;
 			var indexEast = i + 1;
 			var x = GC.MAP_LEVEL_W * col + GC.MAP_LEVEL_GAP * col + GC.MAP_AREA_X + offsetX;
 			var y = GC.MAP_LEVEL_H * row + GC.MAP_LEVEL_GAP * row + GC.MAP_AREA_Y + offsetY;
@@ -197,7 +207,7 @@ export function showMap(array) {
 				}
 				colorRect(connectX, y, GC.MAP_CONNECT_W, -GC.MAP_LEVEL_GAP, 'coral');
 			}
-			if (col != ALL_LEVELS_COLS - 1 && curr.east != null) {
+			if (col != allLevelsCols - 1 && curr.east != null) {
 				var connectY = y + 0.5 * GC.MAP_LEVEL_H - 0.5 * GC.MAP_CONNECT_W;
 				if (curr.visited || curr.east.visited) {
 					connectY = y + getRow(curr.mapArray.indexOf(EAST)) * GC.MAP_WALL_DIM - (3 * GC.MAP_CONNECT_W) / 8;
@@ -375,8 +385,7 @@ export function reloadLevel(_level) {
 }
 
 export function loadLevel(level) {
-	// trackGrid is imported from GameState.js
-	trackGrid = level.mapArray.slice();
+	setTrackGrid(level.mapArray.slice());
 	warrior.reset(charPic, 'Warrior');
 	// enemyCounter = 0;
 	var counter = 0;
@@ -428,9 +437,9 @@ export function loadLevel(level) {
 		new Notification('New room discovered!', '#F5F566');
 	}
 	coins.clear(); //removes all coins when you leave level!
-	levelLoading = true;
+	setLevelLoading(true);
 	setTimeout(function () {
-		levelLoading = false;
+		setLevelLoading(false);
 	}, 150);
 }
 

@@ -1,12 +1,11 @@
-import { levelClass, ALL_LEVELS_COLS, ALL_LEVELS_ROWS } from './levelClass.js';
+import { levelClass } from './levelClass.js';
 import { iceCreamNPC, kyleNPC } from './questClass.js';
 import { questCar, questCar2, questHeart, questBaseball, questBaseballBat } from './questClass.js';
-import { FOREST_THEME, MOON_THEME, BEACH_THEME, DUNGEON_THEME } from './levelThemes.js';
+import { FOREST_THEME, MOON_THEME, DUNGEON_THEME } from './levelThemes.js';
 import { SOUTH } from './mapConstants.js';
 import { firstQuest } from './questClass.js';
 
 //storage file for all levels
-// Note: ALL_LEVELS_COLS and ALL_LEVELS_ROWS moved to levelClass.js to break circular dependency
 
 //AREA 1:
 var iceLevel = [

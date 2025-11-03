@@ -72,6 +72,7 @@ export function chestClass(numItems) {
 	this.items;
 	this.coinYield;
 	this.opened = false;
+	this.items = [];
 	var chestGridLength = this.numItems * GC.BAG_SLOTS_X;
 	var chestGridX = canvas.width - chestGridLength - 10 - 10; //10 margin from border, with 10 margin border on right
 	var chestGridY = 10 + 10; //same logic as above

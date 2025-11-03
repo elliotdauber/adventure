@@ -13,7 +13,6 @@ export var gameStarted = false;
 export var gameLoading = false;
 export var levelLoading = false;
 
-// Level arrays - moved here to break circular dependencies
 export var allLevelsArray = null;
 export var trackGrid = []; // Track grid - moved here to break circular dependency between levelClass and shop/chest
 
@@ -82,6 +81,14 @@ export function setShowingWinScreen(show) {
 
 export function setMouseOverHUD(over) {
 	mouseOverHUD = over;
+}
+
+export function setAllLevelsArray(array) {
+	allLevelsArray = array;
+}
+
+export function setTrackGrid(grid) {
+	trackGrid = grid;
 }
 
 // Functions to reset game state

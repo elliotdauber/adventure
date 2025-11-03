@@ -1,6 +1,6 @@
-import { levelClass, linkLevels, spawn } from './levelClass.js';
+import { levelClass, linkLevels, setAllLevelsCols, setAllLevelsRows, setSpawn } from './levelClass.js';
 import { randomInt } from './utils.js';
-import { ALL_LEVELS_COLS, ALL_LEVELS_ROWS } from './levelClass.js';
+import { allLevelsCols, allLevelsRows } from './levelClass.js';
 import {
 	NORTH,
 	EAST,
@@ -38,7 +38,7 @@ import {
 	GREEN_PORTAL_KEY,
 } from './mapConstants.js';
 import { getIndexFromXY, tileHasTransparency } from './map.js';
-import { currentLevel } from './GameState.js';
+import { setAllLevelsArray, setCurrentLevel } from './GameState.js';
 import { trackPics } from './imageLoadingAdv.js';
 import { allLevelsArray } from './GameState.js';
 
@@ -889,7 +889,7 @@ export function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, Quest
 	} else {
 		makeRandomLevelsArray(numLevels);
 	}
-	allLevelsArray = [];
+	setAllLevelsArray([]);
 	var startIndex = randomInt(0, numLevels - 1);
 	var pinkPortalKeyIndex = randomInt(0, numLevels - 1);
 	var greenPortalKeyIndex = randomInt(0, numLevels - 1);
@@ -983,13 +983,13 @@ export function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, Quest
 						while (!allLevelsArray[lastLevelIndex]) {
 							lastLevelIndex--;
 						}
-						currentLevel = allLevelsArray[lastLevelIndex];
+						setCurrentLevel(allLevelsArray[lastLevelIndex]);
 					} else {
 						startIndex++;
 					}
 				} else {
-					currentLevel = newLevelClass;
-					spawn = TELEPORT;
+					setCurrentLevel(newLevelClass);
+					setSpawn(TELEPORT);
 				}
 			}
 			levelHereCounter++;
@@ -1104,8 +1104,8 @@ function findReachableLevels(index, levelsArray, visited) {
 	} else {
 		return;
 	}
-	var indexNorth = index - ALL_LEVELS_COLS;
-	var indexSouth = index + ALL_LEVELS_COLS;
+	var indexNorth = index - allLevelsCols;
+	var indexSouth = index + allLevelsCols;
 	var indexEast = index + 1;
 	var indexWest = index - 1;
 
@@ -1140,27 +1140,27 @@ function addBossRoomToRandomLevels(bossLevel) {
 	bossLevelMaker.entryQuestPrerequisites = bossLevel.entryQuestPrerequisites.slice();
 	//how do i make the directions on the left evaluate to ints?
 	var directionMapping = {
-		NORTH: ALL_LEVELS_COLS,
-		SOUTH: -ALL_LEVELS_COLS,
+		NORTH: allLevelsCols,
+		SOUTH: -allLevelsCols,
 		EAST: -1,
 		WEST: 1,
 	};
 	var direction = bossLevel.exits[randomInt(0, bossLevel.exits.length - 1)];
 	// var oppositeDirection = directionMapping[direction]
-	var oppositeDirection = -ALL_LEVELS_COLS; // temporary, until above line works
+	var oppositeDirection = -allLevelsCols; // temporary, until above line works
 	var validLevels = [];
 	for (var i = 0; i < randomLevelsArray.length; i++) {
 		if (!randomLevelsArray[i]) {
 			continue;
 		}
-		var col = i % ALL_LEVELS_COLS;
-		var row = Math.floor(i / ALL_LEVELS_COLS);
+		var col = i % allLevelsCols;
+		var row = Math.floor(i / allLevelsCols);
 		if (
 			!randomLevelsArray[i + oppositeDirection] &&
 			col != 0 &&
-			col != ALL_LEVELS_COLS - 1 &&
+			col != allLevelsCols - 1 &&
 			row != 0 &&
-			row != ALL_LEVELS_ROWS - 1
+			row != allLevelsRows - 1
 		) {
 			validLevels.push(i);
 		}
@@ -1170,10 +1170,10 @@ function addBossRoomToRandomLevels(bossLevel) {
 	var levelToAttach = randomLevelsArray[index];
 
 	if (direction == NORTH) {
-		randomLevelsArray[index + ALL_LEVELS_COLS] = bossLevelMaker;
+		randomLevelsArray[index + allLevelsCols] = bossLevelMaker;
 		createLinks(bossLevelMaker, levelToAttach, 'north');
 	} else if (direction == SOUTH) {
-		randomLevelsArray[index - ALL_LEVELS_COLS] = bossLevelMaker;
+		randomLevelsArray[index - allLevelsCols] = bossLevelMaker;
 		createLinks(bossLevelMaker, levelToAttach, 'south');
 	} else if (direction == EAST) {
 		randomLevelsArray[index - 1] = bossLevelMaker;
@@ -1231,8 +1231,8 @@ function makeRandomLevelsArrayHelper(numLevels) {
 
 	//changes the global scope variables
 	// Note: Imported from levelClass.js, reassigning here
-	ALL_LEVELS_COLS = gridCols;
-	ALL_LEVELS_ROWS = gridRows;
+	setAllLevelsCols(gridCols);
+	setAllLevelsRows(gridRows);
 
 	for (let i = numLevels; i < gridTotal; i++) {
 		randomLevelsArray.push(null); //find a way to put this in a random spot?

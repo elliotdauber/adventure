@@ -8,7 +8,7 @@ import {
 	questCar2,
 	questHeart,
 } from './questClass.js';
-import { linkLevels, loadLevel, spawn } from './levelClass.js';
+import { linkLevels, loadLevel, setSpawn } from './levelClass.js';
 import { currentLevel, allLevelsArray } from './GameState.js';
 import { TELEPORT, TRACK_GOAL } from './mapConstants.js';
 import { createPlayableRandomLevels } from './levelMaker.js';
@@ -78,7 +78,7 @@ export function setRandomAreas(numRandomLevels) {
 }
 
 export function loadNextRandomArea() {
-	spawn = TELEPORT;
+	setSpawn(TELEPORT);
 	if (currentRandomArea < randomAreasArray.length) {
 		randomAreasArray[currentRandomArea].createLevels();
 	}
