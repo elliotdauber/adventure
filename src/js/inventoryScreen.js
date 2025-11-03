@@ -1,10 +1,10 @@
-import { warrior } from './mainAdv.js';
+import { warrior } from './GameState.js';
 import { GC } from './GlobalConstants.js';
 import { colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
-import { getItemColUnderMouse, getItemIndexUnderMouse, getItemRowUnderMouse } from './shop.js';
+import { getItemColUnderMouse, getItemIndexUnderMouse, getItemRowUnderMouse } from './inventoryHelpers.js';
 import { camPanX, camPanY } from './cameraPan.js';
-import { transformAttackRate, transformDamage, transformDefense, transformSpeed } from './statsScreen.js';
-import { DURATION, DISTANCE, DAMAGE, DPS, SPEED, PERCENT, PROBABILITY, BOUNCES } from './item.js';
+import { transformAttackRate, transformDamage, transformDefense, transformSpeed } from './transformUtils.js';
+import { DURATION, DISTANCE, DAMAGE, DPS, SPEED, PERCENT, PROBABILITY, BOUNCES } from './itemEffects.js';
 
 // Global variables from window
 var canvas = window.canvas;

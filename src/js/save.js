@@ -1,4 +1,4 @@
-import { gameStarted, warrior } from './mainAdv.js';
+import { gameStarted, warrior } from './GameState.js';
 
 export function getJson() {
 	const baseURL = 'http://localhost:3000/character';

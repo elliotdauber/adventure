@@ -8,19 +8,19 @@ import {
 	questCar2,
 	questHeart,
 } from './questClass.js';
-import { TRACK_GOAL } from './map.js';
 import { linkLevels, loadLevel, spawn } from './levelClass.js';
-import { currentLevel } from './mainAdv.js';
-import { TELEPORT } from './map.js';
+import { currentLevel, allLevelsArray } from './GameState.js';
+import { TELEPORT, TRACK_GOAL } from './mapConstants.js';
 import { createPlayableRandomLevels } from './levelMaker.js';
 
 var randomAreasArray = [];
 var currentRandomArea = 0;
-export var allLevelsArray;
+// allLevelsArray moved to GameState.js to break circular dependency
 
 export function loadArea(area) {
 	currentArea = area;
 	currentLevel = area.firstLevel;
+	// allLevelsArray is imported from GameState.js and can be reassigned
 	allLevelsArray = area.levelArray;
 	linkLevels(allLevelsArray);
 	loadLevel(currentLevel);

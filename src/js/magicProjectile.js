@@ -1,7 +1,9 @@
-import { randomInt } from './levelMaker.js';
-import { TRACK_W, isAdjacent, getIndexFromXY, TRACK_WALL, TRACK_DOOR } from './map.js';
-import { trackGrid, THEME_SETTINGS_ARRAY } from './levelClass.js';
-import { currentLevel, enemies, warrior } from './mainAdv.js';
+import { randomInt } from './utils.js';
+import { TRACK_W, TRACK_WALL, TRACK_DOOR } from './mapConstants.js';
+import { getIndexFromXY, isAdjacent } from './map.js';
+import { trackGrid } from './GameState.js';
+import { THEME_SETTINGS_ARRAY } from './levelThemes.js';
+import { currentLevel, enemies, warrior } from './GameState.js';
 import { drawImageRotatedScaled } from './graphicsCommon.js';
 
 export function charProjectile(source, clickX, clickY) {

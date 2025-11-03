@@ -5,8 +5,8 @@ import {
 	rotatingProjectile,
 	spiralingProjectile,
 } from './magicProjectile.js';
-import { warrior } from './mainAdv.js';
-import { createEffectCopy, burnEffect, freezeEffect } from './item.js';
+import { warrior } from './GameState.js';
+import { createEffectCopy, burnEffect, freezeEffect } from './itemEffects.js';
 import {
 	fireballPic,
 	lightningPic,
@@ -20,7 +20,6 @@ import {
 	fireballSpiralingPic,
 } from './imageLoadingAdv.js';
 import { GC } from './GlobalConstants.js';
-import { EffectFunction } from './item.js';
 
 export function Spell(name) {
 	this.name = name;

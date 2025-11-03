@@ -1,5 +1,5 @@
-import { warrior } from './mainAdv.js';
-import { TRACK_COLS, TRACK_ROWS, TRACK_W, TRACK_H } from './map.js';
+import { warrior } from './GameState.js';
+import { TRACK_COLS, TRACK_ROWS, TRACK_W, TRACK_H } from './mapConstants.js';
 
 // canvas is available globally via window.canvas in main
 var canvas = window.canvas;

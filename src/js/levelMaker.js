@@ -1,4 +1,6 @@
 import { levelClass, linkLevels, spawn } from './levelClass.js';
+import { randomInt } from './utils.js';
+import { ALL_LEVELS_COLS, ALL_LEVELS_ROWS } from './levelClass.js';
 import {
 	tileHasTransparency,
 	NORTH,
@@ -42,11 +44,10 @@ import {
 	TRACK_W,
 	getIndexFromXY,
 } from './map.js';
-import { currentLevel } from './mainAdv.js';
+import { currentLevel } from './GameState.js';
 import { trackPics } from './imageLoadingAdv.js';
-import { spawnBombBoss } from './enemies.js';
-import { allLevelsArray } from './areaClass.js';
-import { ALL_LEVELS_COLS, ALL_LEVELS_ROWS } from './allLevels.js';
+import { spawnBombBoss } from './boss.js';
+import { allLevelsArray } from './GameState.js';
 
 const canvas = window.canvas;
 const ctx = window.ctx;
@@ -179,11 +180,8 @@ const LARGE_TEMPLATE_ROWS = 18;
 const EXTRA_LARGE_TEMPLATE_COLS = 50; //30;
 const EXTRA_LARGE_TEMPLATE_ROWS = 32; //18;
 
-export function randomInt(min, max) {
-	var random = Math.random();
-	var num = random * (max + 1 - min) + min;
-	return Math.floor(num);
-}
+// randomInt moved to utils.js to break circular dependencies - re-exported for backward compatibility
+export { randomInt };
 
 export function levelMaker(template, cols, rows) {
 	this.grid = template.slice();
@@ -893,7 +891,7 @@ function findFreeSpace(gridArray) {
 }
 
 export function createPlayableRandomLevels(numLevels, bossLevel, NPCArray, QuestItemsArray) {
-	if (arguments.length > 1) {
+	if (bossLevel !== undefined) {
 		makeRandomLevelsArray(numLevels, bossLevel);
 	} else {
 		makeRandomLevelsArray(numLevels);
@@ -1097,8 +1095,7 @@ function randomizeArray(array, numSwaps) {
 
 function getCallStackSize() {
 	var count = 0;
-	var fn = arguments.callee;
-	fn = fn.caller;
+	var fn = getCallStackSize.caller;
 	while (fn) {
 		count++;
 		fn = fn.caller;
@@ -1137,7 +1134,7 @@ function makeRandomLevelsArray(numLevels, bossLevel) {
 	var isMapValid = false;
 	while (!isMapValid) {
 		makeRandomLevelsArrayHelper(numLevels);
-		if (arguments.length > 1 && !addBossRoomToRandomLevels(bossLevel)) {
+		if (bossLevel !== undefined && !addBossRoomToRandomLevels(bossLevel)) {
 			continue;
 		}
 		isMapValid = checkRandomLevelsArray(numLevels);
@@ -1240,6 +1237,7 @@ function makeRandomLevelsArrayHelper(numLevels) {
 	var gridTotal = gridCols * gridRows;
 
 	//changes the global scope variables
+	// Note: Imported from levelClass.js, reassigning here
 	ALL_LEVELS_COLS = gridCols;
 	ALL_LEVELS_ROWS = gridRows;
 

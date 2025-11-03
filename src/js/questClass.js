@@ -5,15 +5,15 @@ import {
 	drawImageRotatedScaled,
 	drawImageRotated,
 } from './graphicsCommon.js';
-import { getItem, allItems, createItemCopy } from './item.js';
-import { warrior } from './mainAdv.js';
+import { getItem, createItemCopy } from './item.js';
 import { GC } from './GlobalConstants.js';
 import { allGems } from './gem.js';
-import { FOREST_THEME } from './levelClass.js';
-import { currentLevel } from './mainAdv.js';
+import { FOREST_THEME } from './levelThemes.js';
+import { currentLevel, warrior } from './GameState.js';
 import { mouseInBounds } from './inventoryScreen.js';
 import { camPanX, camPanY } from './cameraPan.js';
 import { questExclamationPic, questQuestionPic } from './imageLoadingAdv.js';
+import { allItems } from './item.js';
 
 const ctx = window.ctx;
 const canvas = window.canvas;
@@ -516,7 +516,7 @@ export const questBaseball = new QuestItem('baseball').setPic('baseball.png').se
 
 export const questBaseballBat = new QuestItem('baseball bat').setPic('baseballBat.png').setCoordinates([300, 165]);
 
-function QuestItemConditionCounter(QuestItem, numRequired) {
+export function QuestItemConditionCounter(QuestItem, numRequired) {
 	this.item = Object.assign({}, QuestItem);
 	this.pic = this.item.pic;
 	this.name = this.item.name;
@@ -531,7 +531,7 @@ function QuestItemConditionCounter(QuestItem, numRequired) {
 	};
 }
 
-function Quest(name) {
+export function Quest(name) {
 	this.name = name;
 	this.NPC;
 	this.story; //array of strings to click through -> eventually add dialogue tree
@@ -647,31 +647,6 @@ function isItemInQuestBag(itemName) {
 	return false;
 }
 
-export var firstQuest = new Quest('Lighting McLost')
-	.setStory(firstQuestStory)
-	.setCompletionText(firstQuestCompletion)
-	.addToConditionList(new QuestItemConditionCounter(questCar, 1))
-	.addToConditionList(new QuestItemConditionCounter(questCar2, 1))
-	.setExpYield(1000)
-	.setCoinYield(1500);
-
-export var heartQuest = new Quest('A Loss Of Heart')
-	.setStory(heartQuestStory)
-	.setCompletionText(heartQuestCompletion)
-	.addToConditionList(new QuestItemConditionCounter(questHeart, 1))
-	.setExpYield(1000)
-	.setItemYield(["stick n' poke"]);
-
-export var baseballQuest = new Quest('Off Base')
-	.setStory(baseballQuestStory)
-	.setCompletionText(baseballQuestCompletion)
-	.addToConditionList(new QuestItemConditionCounter(questBaseball, 1))
-	.addToConditionList(new QuestItemConditionCounter(questBaseballBat, 1))
-	.setBossesConditionList(['Bombuardo'])
-	.setExpYield(1000)
-	.setCoinYield(450)
-	.setItemYield(['orb wand', 'basic damage gem', 'fork of destruction']);
-// .setPrerequisites([firstQuest]);
 
 export function drawNPCs() {
 	for (var i = 0; i < currentLevel.NPCArray.length; i++) {
@@ -679,7 +654,7 @@ export function drawNPCs() {
 	}
 }
 
-function NPC(name) {
+export function NPC(name) {
 	this.name = name;
 	this.x;
 	this.y;
@@ -742,6 +717,32 @@ NPC.prototype.setCoordinates = function (xyArray) {
 	this.y = xyArray[1];
 	return this;
 };
+
+export var firstQuest = new Quest('Lighting McLost')
+	.setStory(firstQuestStory)
+	.setCompletionText(firstQuestCompletion)
+	.addToConditionList(new QuestItemConditionCounter(questCar, 1))
+	.addToConditionList(new QuestItemConditionCounter(questCar2, 1))
+	.setExpYield(1000)
+	.setCoinYield(1500);
+
+export var heartQuest = new Quest('A Loss Of Heart')
+	.setStory(heartQuestStory)
+	.setCompletionText(heartQuestCompletion)
+	.addToConditionList(new QuestItemConditionCounter(questHeart, 1))
+	.setExpYield(1000)
+	.setItemYield(["stick n' poke"]);
+
+export var baseballQuest = new Quest('Off Base')
+	.setStory(baseballQuestStory)
+	.setCompletionText(baseballQuestCompletion)
+	.addToConditionList(new QuestItemConditionCounter(questBaseball, 1))
+	.addToConditionList(new QuestItemConditionCounter(questBaseballBat, 1))
+	.setBossesConditionList(['Bombuardo'])
+	.setExpYield(1000)
+	.setCoinYield(450)
+	.setItemYield(['orb wand', 'basic damage gem', 'fork of destruction']);
+// .setPrerequisites([firstQuest]);
 
 export const iceCreamNPC = new NPC('Ice Cream Steve')
 	.setQuests([firstQuest, heartQuest])

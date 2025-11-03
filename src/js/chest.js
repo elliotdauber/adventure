@@ -1,8 +1,9 @@
-import { warrior } from './mainAdv.js';
-import { isAdjacent, TRACK_ROWS, TRACK_COLS, TRACK_W, TRACK_H, CHEST, getIndex } from './map.js';
+import { warrior } from './GameState.js';
+import { TRACK_ROWS, TRACK_COLS, TRACK_W, TRACK_H, CHEST } from './mapConstants.js';
+import { isAdjacent, getIndex } from './map.js';
 import { GC } from './GlobalConstants.js';
-import { randomInt } from './levelMaker.js';
-import { trackGrid } from './levelClass.js';
+import { randomInt } from './utils.js';
+import { trackGrid } from './GameState.js';
 import { allGems } from './gem.js';
 import { createCoins } from './coin.js';
 import { drawImageRotatedScaled, colorRect, colorText } from './graphicsCommon.js';
@@ -60,26 +61,9 @@ export function handleMouseclickChest(evt) {
 	return true;
 }
 
-export function spawnChests(maxNumItems, maxCoins, itemArray) {
-	chests = [];
-	for (var row = 0; row < TRACK_ROWS; row++) {
-		for (var col = 0; col < TRACK_COLS; col++) {
-			var index = getIndex(col, row);
-			if (trackGrid[index] == CHEST) {
-				var random = Math.floor(Math.random() * maxNumItems); //this max is exclusive
-				var newChest = new chestClass(random);
-				newChest.x = col * TRACK_W + TRACK_W / 2;
-				newChest.y = row * TRACK_H + TRACK_H / 2;
-				newChest.items = [];
-				newChest.generateItems(itemArray);
-				newChest.coinYield = randomInt(0, maxCoins);
-				chests.push(newChest);
-			}
-		}
-	}
-}
+// spawnChests moved to levelSpawners.js to break circular dependency
 
-function chestClass(numItems) {
+export function chestClass(numItems) {
 	this.numItems = numItems;
 	this.itemsLeft = this.numItems;
 	this.x;

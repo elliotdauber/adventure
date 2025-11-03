@@ -1,4 +1,4 @@
-import { warrior } from './mainAdv.js';
+import { warrior, gameStarted, gamePaused, gameLoading } from './GameState.js';
 import { GC } from './GlobalConstants.js';
 import {
 	TRACK_W,
@@ -28,7 +28,6 @@ import {
 	walkingSound,
 	changeMusic,
 } from './audioAdv.js';
-import { gameStarted, gamePaused, gameLoading } from './mainAdv.js';
 import { selectedTab, handleTabClicks } from './screenTabs.js';
 import { handleMousemoveOpeningScreen, handleMouseClickOpeningScreen } from './openingScreen.js';
 import { handleMouseclickInventoryScreen, handleInventoryScreenMouse } from './inventoryScreen.js';
@@ -47,7 +46,7 @@ import { isAdjacent } from './map.js';
 import { handleKeyPressHUD } from './HUD.js';
 import { getRow, getCol } from './map.js';
 import { trackGrid, reloadLevel, handleMapClicks, teleporting } from './levelClass.js';
-import { currentLevel } from './mainAdv.js';
+import { currentLevel } from './GameState.js';
 import { showQuests, checkForQuestItemsAtStart } from './questClass.js';
 import { chests, handleMouseclickChest } from './chest.js';
 import { appleEffect, grapeEffect } from './item.js';
@@ -59,16 +58,14 @@ const canvas = window.canvas;
 var outputCanvasStatus = window.outputCanvasStatus;
 var outputCanvasState = window.outputCanvasState;
 
-export var showingWinScreen = false;
-export var showingLoseScreen = false;
+import { showingLoseScreen, setShowingLoseScreen, showingWinScreen, setShowingWinScreen } from './GameState.js';
 
-export var mouseOverHUD = false;
+// mouseOverHUD moved to GameState.js to break circular dependency
+import { mouseOverHUD, setMouseOverHUD } from './GameState.js';
 export var mouseOverMinimap = false;
 
-export const KEY_LEFT_ARROW = 37;
-export const KEY_UP_ARROW = 38;
-export const KEY_RIGHT_ARROW = 39;
-export const KEY_DOWN_ARROW = 40;
+// Input constants moved to inputConstants.js to break circular dependency
+import { KEY_LEFT_ARROW, KEY_UP_ARROW, KEY_RIGHT_ARROW, KEY_DOWN_ARROW } from './inputConstants.js';
 
 const KEY_W = 87;
 const KEY_A = 65;
@@ -141,9 +138,9 @@ export function handleMouseClick(evt) {
 	}
 
 	if (showingWinScreen) {
-		showingWinScreen = false;
+		setShowingWinScreen(false);
 	} else if (showingLoseScreen) {
-		showingLoseScreen = false;
+		setShowingLoseScreen(false);
 		reloadLevel(currentLevel);
 	} else if (!gameStarted) {
 		handleMouseClickOpeningScreen(evt);
@@ -179,9 +176,9 @@ export function updateMousePos(evt) {
 	}
 
 	if (mouseY > canvas.height - TRACK_H * 3) {
-		mouseOverHUD = true;
+		setMouseOverHUD(true);
 	} else {
-		mouseOverHUD = false;
+		setMouseOverHUD(false);
 	}
 
 	if (

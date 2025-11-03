@@ -1,4 +1,4 @@
-import { warrior } from './mainAdv.js';
+import { warrior } from './GameState.js';
 import { GC } from './GlobalConstants.js';
 import {
 	TRACK_W,
@@ -17,7 +17,7 @@ import {
 import { colorRect, colorCircle, drawImageRotatedScaled, coloredOutlineRectCorners } from './graphicsCommon.js';
 import { camPanX, camPanY } from './cameraPan.js';
 import { mouseOverMinimap } from './inputAdv.js';
-import { currentLevel, enemies } from './mainAdv.js';
+import { currentLevel, enemies } from './GameState.js';
 import { questExclamationPic, questQuestionPic, trackPics } from './imageLoadingAdv.js';
 
 // Global variables from window

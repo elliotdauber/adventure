@@ -1,5 +1,5 @@
 import { Vector } from './Queue.js';
-import { warrior } from './mainAdv.js';
+import { warrior } from './GameState.js';
 import { isAdjacent } from './map.js';
 import { drawImageRotatedScaled } from './graphicsCommon.js';
 import { coinPic, highCoinPic, mediumCoinPic } from './imageLoadingAdv.js';

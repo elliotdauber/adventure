@@ -1,5 +1,5 @@
 import { projectileClass } from './projectile.js';
-import { projectiles, warrior } from './mainAdv.js';
+import { projectiles, warrior } from './GameState.js';
 import { GC } from './GlobalConstants.js';
 import { colorRect, colorText } from './graphicsCommon.js';
 import { bombSound1, bombSound2, bombSound3 } from './audioAdv.js';
@@ -14,13 +14,14 @@ import {
 	TRACK_ROAD,
 	SPIDER_START,
 	CAGE,
-} from './map.js';
-import { randomInt } from './levelMaker.js';
-import { trackGrid } from './levelClass.js';
+	BOMB_BOSS_START,
+} from './mapConstants.js';
+import { randomInt } from './utils.js';
+import { trackGrid } from './GameState.js';
 import { colorCircle, drawImageRotatedScaled } from './graphicsCommon.js';
-import { currentLevel, enemies } from './mainAdv.js';
+import { currentLevel, enemies } from './GameState.js';
 import { bombPic } from './imageLoadingAdv.js';
-import { spawnSpider } from './enemies.js';
+import { spawnSpider, enemyClass } from './enemies.js';
 
 // Global variables from window
 var canvas = window.canvas;
@@ -265,4 +266,28 @@ export function drawBossHealth() {
 		'#212121'
 	);
 	ctx.restore();
+}
+
+// Move spawnBombBoss here to break circular dependency
+// It depends on boss attack functions, so it belongs in boss.js
+export function spawnBombBoss() {
+	var newBombBoss = new enemyClass('Bombuardo')
+		.setBoss()
+		.setType('special')
+		.addSpecialAttackFunction(bombBossAttack)
+		.addSpecialAttackFunction(bombBossSpiderSpawn)
+		.addSpecialAttackFunction(bossCageAttack)
+		.addSpecialAttackFunction(bossNormalProjectileAttack)
+		.setDamage(3)
+		.setDefense(1)
+		.setSpeed(6)
+		.setAttackRate(300)
+		.setMaxHealth(100)
+		.setExpYield(2000)
+		.setCoinYield(1200)
+		.setProjectileColor('red')
+		.setAttackSpeed(15)
+		.setPic(BOMB_BOSS_START)
+		.setDamagedPic(BOMB_BOSS_START);
+	return newBombBoss;
 }

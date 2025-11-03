@@ -2,9 +2,8 @@ import { charClass } from './character.js';
 import { companionClass } from './companion.js';
 import { colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
 import { OSC } from './GlobalConstants.js';
-import { gameLoading, warrior } from './mainAdv.js';
+import { gameLoading, warrior, gameMode, gameStarted } from './GameState.js';
 import { mouseInBounds } from './inventoryScreen.js';
-import { gameMode, gameStarted } from './mainAdv.js';
 import {
 	bruteFace,
 	companionEye,

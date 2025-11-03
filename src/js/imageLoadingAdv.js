@@ -41,8 +41,7 @@ import {
 	GHOST_DAMAGED,
 	ZOMBIE_DAMAGED,
 	SPIDER_DAMAGED,
-} from './map.js';
-import { imageLoadingDoneStartGame } from './mainAdv.js';
+} from './mapConstants.js';
 
 export var HUD = document.createElement('img');
 
@@ -143,39 +142,39 @@ export var bootsPics = [];
 
 export var picsToLoad = 0;
 
-export function launch() {
+export function launch(onDone) {
 	picsToLoad--;
 	if (picsToLoad == 0) {
-		imageLoadingDoneStartGame();
+		onDone();
 	}
 }
 
-export function loadCharacterPics(itemCode, filename, type) {
+export function loadCharacterPics(itemCode, filename, type, onDone) {
 	if (type == 'armor') {
 		armorPics[itemCode] = document.createElement('img');
-		beginLoading(armorPics[itemCode], filename);
+		beginLoading(armorPics[itemCode], filename, onDone);
 	} else if (type == 'helmet') {
 		helmetPics[itemCode] = document.createElement('img');
-		beginLoading(helmetPics[itemCode], filename);
+		beginLoading(helmetPics[itemCode], filename, onDone);
 	} else if (type == 'shield') {
 		shieldPics[itemCode] = document.createElement('img');
-		beginLoading(shieldPics[itemCode], filename);
+		beginLoading(shieldPics[itemCode], filename, onDone);
 	} else if (type == 'weapon') {
 		weaponPics[itemCode] = document.createElement('img');
-		beginLoading(weaponPics[itemCode], filename);
+		beginLoading(weaponPics[itemCode], filename, onDone);
 	} else if (type == 'boots') {
 		bootsPics[itemCode] = document.createElement('img');
-		beginLoading(bootsPics[itemCode], filename);
+		beginLoading(bootsPics[itemCode], filename, onDone);
 	}
 }
 
-export function beginLoading(image, filename) {
+export function beginLoading(image, filename, onDone) {
 	image.src = `images/${filename}`; //this could be in the wrong spot
-	image.onload = launch;
+	image.onload = () => launch(onDone);
 	// image.src = "images/" + filename;
 }
 
-export function loadTrackImage(trackCode, filenames) {
+export function loadTrackImage(trackCode, filenames, onDone) {
 	var theme1 = document.createElement('img');
 	var theme2 = document.createElement('img');
 	var theme3 = document.createElement('img');
@@ -187,19 +186,19 @@ export function loadTrackImage(trackCode, filenames) {
 		3: theme4, //MOON_THEME
 	};
 	if (filenames.length == 1) {
-		beginLoading(theme1, filenames[0]);
-		beginLoading(theme2, filenames[0]);
-		beginLoading(theme3, filenames[0]);
-		beginLoading(theme4, filenames[0]);
+		beginLoading(theme1, filenames[0], onDone);
+		beginLoading(theme2, filenames[0], onDone);
+		beginLoading(theme3, filenames[0], onDone);
+		beginLoading(theme4, filenames[0], onDone);
 	} else {
 		beginLoading(theme1, filenames[0]);
-		beginLoading(theme2, filenames[1]);
-		beginLoading(theme3, filenames[2]);
-		beginLoading(theme4, filenames[3]);
+		beginLoading(theme2, filenames[1], onDone);
+		beginLoading(theme3, filenames[2], onDone);
+		beginLoading(theme4, filenames[3], onDone);
 	}
 }
 
-export function loadTrackImages() {
+export function loadTrackImages(onDone) {
 	//PICS FOR GRID MAKER INTERFACE, THIS export function NOT USED IN GAME
 	var trackImageList = [
 		{ trackType: TRACK_ROAD, filenames: ['dungeonGround.png', 'grassRoad.png', 'sand.png', 'moonFloor.png'] }, //dungeonGround.png
@@ -264,11 +263,11 @@ export function loadTrackImages() {
 
 	for (var i = 0; i < trackImageList.length; i++) {
 		picsToLoad += 5; //this ensures we won't load the game when using gridBuilder program, CHANGE WHEN ADDING THEMES
-		loadTrackImage(trackImageList[i].trackType, trackImageList[i].filenames);
+		loadTrackImage(trackImageList[i].trackType, trackImageList[i].filenames, onDone);
 	}
 }
 
-export function loadImages() {
+export function loadImages(onDone) {
 	var imageList = [
 		{ image: HUD, filename: 'HUD4.png' },
 
@@ -430,13 +429,13 @@ export function loadImages() {
 	for (var i = 0; i < imageList.length; i++) {
 		if (imageList[i].charImg != undefined) {
 			picsToLoad++;
-			loadCharacterPics(imageList[i].charImg, imageList[i].filename, imageList[i].type);
+			loadCharacterPics(imageList[i].charImg, imageList[i].filename, imageList[i].type, onDone);
 		} else if (imageList[i].image != undefined) {
 			picsToLoad++;
-			beginLoading(imageList[i].image, imageList[i].filename);
+			beginLoading(imageList[i].image, imageList[i].filename, onDone);
 		} else {
 			picsToLoad += 4; //change this if adding more themes
-			loadTrackImage(imageList[i].trackType, imageList[i].filenames);
+			loadTrackImage(imageList[i].trackType, imageList[i].filenames, onDone);
 		}
 	}
 }

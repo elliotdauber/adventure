@@ -1,10 +1,12 @@
-import { warrior } from './mainAdv.js';
+import { warrior } from './GameState.js';
 import { GC } from './GlobalConstants.js';
 import { colorRect, colorText, colorCirclePartial, drawImageRotatedScaled } from './graphicsCommon.js';
 import { camPanX, camPanY } from './cameraPan.js';
-import { mouseOverHUD, KEY_LEFT_ARROW, KEY_RIGHT_ARROW } from './inputAdv.js';
+import { mouseOverHUD } from './GameState.js';
+import { KEY_LEFT_ARROW, KEY_RIGHT_ARROW } from './inputConstants.js';
 import { HUD, portalKeyCounter, greenPortalKeyCounter } from './imageLoadingAdv.js';
-import { getIndexFromXY, TRACK_COLS, TRACK_ROWS } from './map.js';
+import { TRACK_COLS, TRACK_ROWS } from './mapConstants.js';
+import { getIndexFromXY } from './map.js';
 import { currentPowerups, getItem, consumables, numPowerups } from './item.js';
 
 // Global variables from window

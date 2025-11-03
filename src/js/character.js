@@ -1,6 +1,6 @@
 import { Vector } from './Queue.js';
 import { coins } from './coin.js';
-import { enemies, gameMode, warrior } from './mainAdv.js';
+import { enemies, gameMode, warrior } from './GameState.js';
 import { appleEffect, consumables, createItemCopy, getItem, grapeEffect, itemTypes } from './item.js';
 import { weapons, armors, helmets, boots, shields } from './item.js';
 import { healthAura, damageAura, defenseAura, healthRegenAura } from './auras.js';
@@ -18,10 +18,8 @@ import {
 	meteorSpell,
 } from './spells.js';
 import { Notification } from './notifications.js';
+import { isAdjacentXY, getIndexFromXY, returnTileType, isBlockNearbyXY, isAdjacent } from './map.js';
 import {
-	isAdjacent,
-	isAdjacentXY,
-	getIndexFromXY,
 	TRACK_ROWS,
 	TRACK_COLS,
 	getIndex,
@@ -31,7 +29,6 @@ import {
 	TRACK_H,
 	TRACK_WALL,
 	TRACK_ICE,
-	returnTileType,
 	POISON,
 	TRACK_GOAL,
 	SPAWN_NORTH,
@@ -55,14 +52,13 @@ import {
 	WEB,
 	NORTH,
 	TRACK_KEY,
-	isBlockNearbyXY,
 	SHOP,
-} from './map.js';
-import { randomInt } from './levelMaker.js';
+} from './mapConstants.js';
+import { randomInt } from './utils.js';
 import { trackGrid, spawn } from './levelClass.js';
 import { loadArea, currentArea, loadNextRandomArea } from './areaClass.js';
 import { loadLevel } from './levelClass.js';
-import { currentLevel } from './mainAdv.js';
+import { currentLevel } from './GameState.js';
 import { chests } from './chest.js';
 import { shops } from './shop.js';
 import { camPanX, camPanY } from './cameraPan.js';
@@ -78,7 +74,7 @@ import {
 } from './audioAdv.js';
 import { drawImageRotated } from './graphicsCommon.js';
 import { nakedFeet, nakedTorso } from './imageLoadingAdv.js';
-import { showingLoseScreen } from './inputAdv.js';
+import { setShowingLoseScreen } from './GameState.js';
 import { applesAutomatic, grapesAutomatic } from './settings.js';
 import { drawBagItems } from './inventoryScreen.js';
 
@@ -694,7 +690,7 @@ export function charClass(className) {
 			if (this.exp < 0) {
 				this.exp = 0;
 			}
-			showingLoseScreen = true;
+			setShowingLoseScreen(true);
 		}
 	};
 

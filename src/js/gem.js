@@ -19,7 +19,7 @@ import {
 	whiteGemPic,
 	purpleGemPic,
 } from './imageLoadingAdv.js';
-import { burnEffect } from './item.js';
+import { burnEffect } from './itemEffects.js';
 
 export function Gem(name) {
 	this.type = 'gem';

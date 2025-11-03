@@ -38,6 +38,9 @@
 				"noImportAssign": "off",
 				"noExplicitAny": "off",
 				"noDuplicateObjectKeys": "error"
+			},
+			"nursery": {
+				"noImportCycles": "error"
 			}
 		}
 	},

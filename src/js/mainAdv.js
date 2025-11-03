@@ -1,13 +1,20 @@
-import { Vector } from './Queue.js';
+// mainAdv.js - Main game coordinator (refactored to break circular dependencies)
+import { 
+    warrior, enemies, projectiles, currentLevel, paused, gamePaused, gameStarted, 
+    gameLoading, levelLoading, fps, gameMode, notification,
+    setWarrior, setGameStarted, setGameLoading, setLevelLoading, setGamePaused, 
+    setPaused, resetProjectilesAndEnemies, setNotification
+} from './GameState.js';
+import { GC, OSC } from './Constants.js';
 import { charClass } from './character.js';
-import { handleMouseClick, updateMousePos, setupInput, showingLoseScreen, showingWinScreen } from './inputAdv.js';
-import { GC, OSC } from './GlobalConstants.js';
 import { colorRect, colorText, colorCircle, drawImageRotatedScaled } from './graphicsCommon.js';
 import { drawTracks } from './map.js';
 import { drawScreenTabs, selectedTab } from './screenTabs.js';
+import { handleMouseClick, updateMousePos, setupInput } from './inputAdv.js';
+import { showingLoseScreen, showingWinScreen } from './GameState.js';
 import { drawNPCs, drawQuestItems } from './questClass.js';
 import { drawBossHealth } from './boss.js';
-import { drawHUD } from './hud.js';
+import { drawHUD } from './HUD.js';
 import { drawMinimap } from './minimap.js';
 import { handleQuestDialogue } from './questClass.js';
 import { numRandomLevels, showCharacterChoiceScreen } from './openingScreen.js';
@@ -25,25 +32,17 @@ import { coins } from './coin.js';
 const canvas = window.canvas;
 const ctx = window.ctx;
 
-export var warrior = new charClass();
-
-export var enemies = []; //make into vector?
-export var projectiles = new Vector();
-
-export var paused = false;
-export var gamePaused = false;
-export var gameStarted = false;
-export var gameLoading = false;
-export var levelLoading = false;
-export var currentLevel;
-
-export var fps = 50;
-
 var randomArea; //no functionality yet
 
-export var gameMode = 'random';
+// Initialize the warrior when the game starts
+function initializeWarrior() {
+    if (!warrior) {
+        setWarrior(new charClass());
+    }
+}
 
-export var notification = null;
+// Re-export state getters for backward compatibility
+export { warrior, enemies, projectiles, currentLevel, paused, gamePaused, gameStarted, gameLoading, levelLoading, fps, gameMode, notification };
 
 var worker;
 
@@ -101,7 +100,7 @@ function gameStartSetup() {
 		setRandomAreas(numRandomLevels); //areaClass.js
 		loadNextRandomArea();
 	}
-	loadImages();
+	loadImages(imageLoadingDoneStartGame);
 	warrior.setValuesFromInventory();
 	backgroundMusic.loopSong('night-in-venice');
 	walkingSound.loopSong('footsteps');
@@ -134,7 +133,7 @@ function drawStaticLoadingScreen() {
 	colorText('Loading...', canvas.width / 2 + 20, 80, '#E0E0E0');
 }
 
-export function imageLoadingDoneStartGame() {
+function imageLoadingDoneStartGame() {
 	// stopWorker();
 	gameLoading = false;
 	setInterval(updateAll, 1000 / fps);
@@ -243,16 +242,7 @@ function drawAll() {
 	drawHUD();
 }
 
-export function resetProjectilesAndEnemies() {
-	for (let i = 0; i < projectiles.size(); i++) {
-		delete projectiles[i];
-	}
-	for (let i = 0; i < enemies.length; i++) {
-		delete enemies[i];
-	}
-	projectiles.clear();
-	enemies = [];
-}
+// resetProjectilesAndEnemies is now imported from GameState.js and re-exported for backward compatibility
 
 function pauseGame() {
 	ctx.globalAlpha = 0.05;

@@ -1,8 +1,7 @@
-import { warrior } from './mainAdv.js';
+import { warrior } from './GameState.js';
 import { GC } from './GlobalConstants.js';
-import { trackGrid } from './levelClass.js';
+import { trackGrid } from './GameState.js';
 import {
-	getIndex,
 	SHOP,
 	BLACKSMITH,
 	ARMORER,
@@ -12,7 +11,7 @@ import {
 	TRACK_ROWS,
 	TRACK_W,
 	TRACK_H,
-} from './map.js';
+} from './mapConstants.js';
 import {
 	mouseInBounds,
 	selectedInvItem,
@@ -24,11 +23,12 @@ import {
 	colorRectOutline,
 	selectedInvColor,
 } from './inventoryScreen.js';
+import { getItemIndexUnderMouse, getItemColUnderMouse, getItemRowUnderMouse } from './inventoryHelpers.js';
 import { colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
 import { Notification } from './notifications.js';
 import { allGems } from './gem.js';
 import { armors, boots, consumables, createItemCopy, helmets, shields, weapons } from './item.js';
-import { transformDamage, transformDefense, transformAttackRate, transformSpeed } from './statsScreen.js';
+import { transformDamage, transformDefense, transformAttackRate, transformSpeed } from './transformUtils.js';
 import { camPanX, camPanY } from './cameraPan.js';
 
 const canvas = window.canvas;
@@ -48,46 +48,9 @@ var selectedShopItemIndex = null;
 
 export var shops = [];
 
-export function spawnShops(minNumItems, maxNumItems) {
-	shops = [];
-	for (var row = 0; row < TRACK_ROWS; row++) {
-		for (var col = 0; col < TRACK_COLS; col++) {
-			var index = getIndex(col, row);
-			var itemsArray;
-			var type;
-			if (trackGrid[index] == SHOP) {
-				itemsArray = GC.ALL_SHOP_ITEMS;
-				type = 'Shop';
-				console.log(`shop at ${index}`);
-			} else if (trackGrid[index] == BLACKSMITH) {
-				itemsArray = weapons;
-				type = 'Blacksmith';
-				console.log(`blacksmith at ${index}`);
-			} else if (trackGrid[index] == ARMORER) {
-				itemsArray = armors.concat(helmets).concat(boots).concat(shields);
-				type = 'Armorer';
-				console.log(`armorer at ${index}`);
-			} else if (trackGrid[index] == GEMSMITH) {
-				itemsArray = allGems;
-				type = 'Gemsmith';
-				console.log(`gemsmith at ${index}`);
-			} else if (trackGrid[index] == FARMER) {
-				itemsArray = consumables;
-				type = 'Farmer';
-				console.log(`farmer at ${index}`);
-			} else {
-				continue;
-			}
-			var random = Math.floor(Math.random() * (maxNumItems - minNumItems) + minNumItems); //this max is exclusive
-			const newShop = new shopClass(type, random, itemsArray);
-			newShop.x = col * TRACK_W + TRACK_W / 2;
-			newShop.y = row * TRACK_H + TRACK_H / 2;
-			shops.push(newShop);
-		}
-	}
-}
+// spawnShops moved to levelSpawners.js to break circular dependency
 
-function shopClass(type, numItems, itemArray) {
+export function shopClass(type, numItems, itemArray) {
 	this.type = type;
 	this.x;
 	this.y;
@@ -142,29 +105,6 @@ function getShopBagItemUnderMouse(x, y) {
 		return warrior.bag[index];
 	}
 	return null;
-}
-
-export function getItemIndexUnderMouse(x, y, gridX, gridY, gridSlotsX, gridSlotsY, numCols) {
-	var relativeX = x - gridX;
-	var relativeY = y - gridY;
-	var col = Math.floor(relativeX / gridSlotsX);
-	var row = Math.floor(relativeY / gridSlotsY);
-	var index = col + row * numCols;
-	return index;
-}
-
-export function getItemColUnderMouse(x, y, gridX, gridY, gridSlotsX) {
-	var relativeX = x - gridX;
-	var relativeY = y - gridY;
-	var col = Math.floor(relativeX / gridSlotsX);
-	return col;
-}
-
-export function getItemRowUnderMouse(x, y, gridX, gridY, gridSlotsY) {
-	var relativeX = x - gridX;
-	var relativeY = y - gridY;
-	var row = Math.floor(relativeY / gridSlotsY);
-	return row;
 }
 
 function clickShopBag(mouseX, mouseY) {

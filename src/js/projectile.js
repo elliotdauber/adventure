@@ -1,9 +1,10 @@
-import { projectiles } from './mainAdv.js';
-import { getIndexFromXY, TRACK_WALL, TRACK_DOOR } from './map.js';
-import { trackGrid, THEME_SETTINGS_ARRAY } from './levelClass.js';
+import { projectiles, currentLevel } from './GameState.js';
+import { TRACK_WALL, TRACK_DOOR } from './mapConstants.js';
+import { getIndexFromXY } from './map.js';
+import { trackGrid } from './GameState.js';
+import { THEME_SETTINGS_ARRAY } from './levelThemes.js';
 import { colorCircle, drawImageRotatedScaled } from './graphicsCommon.js';
 import { gameDifficulty } from './settings.js';
-import { currentLevel } from './mainAdv.js';
 import { playerDamageSound } from './audioAdv.js';
 
 const ctx = window.ctx;

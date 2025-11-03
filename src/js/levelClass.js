@@ -1,4 +1,4 @@
-import { warrior, enemies, currentLevel, resetProjectilesAndEnemies, levelLoading } from './mainAdv.js';
+import { warrior, enemies, currentLevel, resetProjectilesAndEnemies, levelLoading } from './GameState.js';
 import { colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
 import { GC } from './GlobalConstants.js';
 
@@ -24,43 +24,32 @@ import {
 	EAST,
 	WEST,
 	TRACK_COLS,
-} from './map.js';
-import { spawnGhost, spawnZombie, spawnSpider, spawnBombBoss } from './enemies.js';
-import { chests, spawnChests } from './chest.js';
-import { shops, spawnShops } from './shop.js';
+} from './mapConstants.js';
+import { spawnGhost, spawnZombie, spawnSpider } from './enemies.js';
+import { spawnBombBoss } from './boss.js';
+import { chests } from './chest.js';
+import { shops } from './shop.js';
+import { spawnChests, spawnShops } from './levelSpawners.js';
 import { Notification } from './notifications.js';
-import { ALL_LEVELS_COLS, ALL_LEVELS_ROWS } from './allLevels.js';
+// ALL_LEVELS_COLS and ALL_LEVELS_ROWS moved to this file to break circular dependency
 import { colorRectOutline, mouseInBounds } from './inventoryScreen.js';
 import { charPic } from './imageLoadingAdv.js';
 import { camPanX, camPanY } from './cameraPan.js';
 
 export var spawn = 2;
 
-export const DUNGEON_THEME = 0;
-export const FOREST_THEME = 1;
-export const BEACH_THEME = 2;
-export const MOON_THEME = 3;
+// Level grid constants - moved here to break circular dependency with allLevels.js
+export var ALL_LEVELS_COLS = 4; //TODO: make these lowercase
+export var ALL_LEVELS_ROWS = 3;
 
-export const THEME_SETTINGS_ARRAY = [
-	{
-		//dungeon theme
-		wallTransparency: false,
-	},
-	{
-		//forest theme
-		wallTransparency: false,
-	},
-	{
-		//beach theme
-		wallTransparency: true,
-	},
-	{
-		//moon theme
-		wallTransparency: true,
-	},
-];
+// Theme constants moved to levelThemes.js to break circular dependency
+import { DUNGEON_THEME, FOREST_THEME, BEACH_THEME, MOON_THEME, THEME_SETTINGS_ARRAY } from './levelThemes.js';
+export { DUNGEON_THEME, FOREST_THEME, BEACH_THEME, MOON_THEME, THEME_SETTINGS_ARRAY };
 
-export var trackGrid = [];
+// trackGrid moved to GameState.js to break circular dependency
+import { trackGrid } from './GameState.js';
+// Re-export for backward compatibility
+export { trackGrid };
 
 export var teleporting = false;
 var showingCharOnMap = true;
@@ -387,6 +376,7 @@ export function reloadLevel(_level) {
 }
 
 export function loadLevel(level) {
+	// trackGrid is imported from GameState.js
 	trackGrid = level.mapArray.slice();
 	warrior.reset(charPic, 'Warrior');
 	// enemyCounter = 0;

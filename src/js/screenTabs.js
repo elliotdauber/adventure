@@ -1,12 +1,12 @@
 import { GC } from './GlobalConstants.js';
 import { showMap } from './levelClass.js';
-import { allLevelsArray } from './areaClass.js';
+import { allLevelsArray } from './GameState.js';
 import { colorRect, colorText } from './graphicsCommon.js';
 import { mouseInBounds, showInventoryScreen } from './inventoryScreen.js';
 import { showShopScreen } from './shop.js';
 import { showStatsScreen } from './statsScreen.js';
 import { camPanX, camPanY } from './cameraPan.js';
-import { warrior } from './mainAdv.js';
+import { warrior } from './GameState.js';
 import { showQuests } from './questClass.js';
 
 const ctx = window.ctx;

@@ -1,4 +1,4 @@
-import { warrior, projectiles, enemies } from './mainAdv.js';
+import { warrior, projectiles, enemies } from './GameState.js';
 import {
 	ghostBurning,
 	ghostFrozen,
@@ -9,10 +9,6 @@ import {
 	zombieFrozen,
 } from './imageLoadingAdv.js';
 import {
-	isAdjacent,
-	isAdjacentXY,
-	getIndexFromXY,
-	isBlockNearbyXY,
 	TRACK_ROWS,
 	TRACK_COLS,
 	TRACK_ROAD,
@@ -31,23 +27,23 @@ import {
 	SPIDER_DAMAGED,
 	SPIDER_START,
 	WEB,
-} from './map.js';
-import { randomInt } from './levelMaker.js';
-import { trackGrid } from './levelClass.js';
+} from './mapConstants.js';
+import { randomInt } from './utils.js';
+import { trackGrid } from './GameState.js';
 import { strikeSound, punchSound } from './audioAdv.js';
 import { colorRect, drawImageRotatedScaled } from './graphicsCommon.js';
 import { PROBABILITY, DPS, DURATION } from './item.js';
-import { fps } from './mainAdv.js';
+import { fps, currentLevel } from './GameState.js';
 
 var ctx = window.ctx;
 import { gameDifficulty } from './settings.js';
-import { currentLevel } from './mainAdv.js';
 import { createCoins } from './coin.js';
 import { EffectFunction } from './item.js';
 import { projectileClass } from './projectile.js';
 import { drawImageTransparentScaled } from './graphicsCommon.js';
 import { burningEffectIconPic } from './imageLoadingAdv.js';
-import { bombBossAttack, bombBossSpiderSpawn, bossCageAttack, bossNormalProjectileAttack } from './boss.js';
+import { getIndexFromXY, isAdjacent, isAdjacentXY, isBlockNearbyXY } from './map.js';
+// Boss attack functions no longer imported here - spawnBombBoss moved to boss.js
 
 export function enemyClass(name) {
 	this.x;
@@ -562,24 +558,4 @@ export function spawnSpider() {
 	return newSpider;
 }
 
-export function spawnBombBoss() {
-	var newBombBoss = new enemyClass('Bombuardo')
-		.setBoss()
-		.setType('special')
-		.addSpecialAttackFunction(bombBossAttack)
-		.addSpecialAttackFunction(bombBossSpiderSpawn)
-		.addSpecialAttackFunction(bossCageAttack)
-		.addSpecialAttackFunction(bossNormalProjectileAttack)
-		.setDamage(3)
-		.setDefense(1)
-		.setSpeed(6)
-		.setAttackRate(300)
-		.setMaxHealth(100)
-		.setExpYield(2000)
-		.setCoinYield(1200)
-		.setProjectileColor('red')
-		.setAttackSpeed(15)
-		.setPic(BOMB_BOSS_START)
-		.setDamagedPic(BOMB_BOSS_START);
-	return newBombBoss;
-}
+// spawnBombBoss moved to boss.js to break circular dependency

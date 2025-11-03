@@ -1,5 +1,5 @@
 import { drawImageRotatedScaled } from './graphicsCommon.js';
-import { warrior } from './mainAdv.js';
+import { warrior } from './GameState.js';
 import { createEffectCopy, burnDefenseEffect, knockbackDefenseEffect } from './item.js';
 import {
 	healthAuraPic,

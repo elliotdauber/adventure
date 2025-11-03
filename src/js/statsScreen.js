@@ -1,6 +1,7 @@
-import { warrior } from './mainAdv.js';
+import { warrior } from './GameState.js';
 import { GC } from './GlobalConstants.js';
 import { mouseInBounds } from './inventoryScreen.js';
+import { transformDefense, transformDamage, transformSpeed, transformAttackRate, transformHealth, transformMana } from './transformUtils.js';
 import { colorLine, colorRect, colorText, drawImageRotatedScaled } from './graphicsCommon.js';
 import { skillsPageButton } from './imageLoadingAdv.js';
 import { camPanX, camPanY } from './cameraPan.js';
@@ -22,30 +23,6 @@ var editingSkills = false;
 
 var skillsToShowIndex = 0;
 var skillsPagesArray = ['spells', 'auras'];
-
-function transformHealth(health) {
-	return Math.ceil(health * 10);
-}
-
-function transformMana(mana) {
-	return Math.ceil(mana * 10);
-}
-
-export function transformDefense(defense) {
-	return Math.ceil(defense * 10);
-}
-
-export function transformDamage(damage) {
-	return Math.ceil(damage * 5);
-}
-
-export function transformSpeed(speed) {
-	return Math.ceil(speed * 2);
-}
-
-export function transformAttackRate(attackRate) {
-	return Math.ceil((1100 - attackRate) / 20);
-}
 
 function findSelectedSpell(spell, mouseX, mouseY) {
 	console.log(

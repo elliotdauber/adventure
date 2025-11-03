@@ -1,6 +1,6 @@
-import { TRACK_COLS } from './map.js';
-import { allGems } from './gem.js';
-import { allItems } from './item.js';
+import { TRACK_COLS } from './mapConstants.js';
+// Note: allGems and allItems imports removed to break circular dependency
+// These will be set later via setItemArrays() function
 
 // Global variables from window
 var canvas = window.canvas;
@@ -353,9 +353,9 @@ export function setGlobalConstants() {
 	GC.TAB_UNSELECTED_COLOR = '#565656';
 	GC.TAB_SELECTED_COLOR = '#828282';
 
-	//item arrays
-	GC.ALL_SHOP_ITEMS = allItems.concat(allGems);
-	GC.ALL_CHEST_ITEMS = allItems.concat(allGems);
+	//item arrays - will be set via setItemArrays() after allItems and allGems are available
+	// GC.ALL_SHOP_ITEMS = allItems.concat(allGems);
+	// GC.ALL_CHEST_ITEMS = allItems.concat(allGems);
 
 	return GC;
 }
@@ -386,3 +386,11 @@ export function setOpeningScreenConstants() {
 
 export const GC = setGlobalConstants();
 export const OSC = setOpeningScreenConstants();
+
+// Function to set item arrays after they're available (breaks circular dependency)
+export function setItemArrays(allItems, allGems) {
+	if (allItems && allGems) {
+		GC.ALL_SHOP_ITEMS = allItems.concat(allGems);
+		GC.ALL_CHEST_ITEMS = allItems.concat(allGems);
+	}
+}

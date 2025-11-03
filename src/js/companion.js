@@ -1,10 +1,11 @@
 import { projectileClass } from './projectile.js';
-import { warrior, paused } from './mainAdv.js';
-import { isAdjacent, TRACK_W, TRACK_COLS, TRACK_H, TRACK_ROWS, TRACK_WALL, TRACK_DOOR, SHOP } from './map.js';
-import { randomInt } from './levelMaker.js';
-import { trackGrid } from './levelClass.js';
+import { warrior, paused } from './GameState.js';
+import { TRACK_W, TRACK_COLS, TRACK_H, TRACK_ROWS, TRACK_WALL, TRACK_DOOR, SHOP } from './mapConstants.js';
+import { randomInt } from './utils.js';
+import { trackGrid } from './GameState.js';
 import { colorRect, drawImageRotated, drawImageRotatedScaled } from './graphicsCommon.js';
-import { getIndexFromXY, TRACK_ROAD } from './map.js';
+import { TRACK_ROAD } from './mapConstants.js';
+import { getIndexFromXY, isAdjacent } from './map.js';
 import { strikeSound } from './audioAdv.js';
 
 const ctx = window.ctx;
