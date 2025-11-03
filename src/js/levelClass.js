@@ -17,14 +17,13 @@ import {
 	BOMB_BOSS_START,
 	TRACK_ROAD,
 	TELEPORT,
-	getRow,
-	getCol,
 	NORTH,
 	SOUTH,
 	EAST,
 	WEST,
 	TRACK_COLS,
 } from './mapConstants.js';
+import { getRow, getCol } from './map.js';
 import { spawnGhost, spawnZombie, spawnSpider } from './enemies.js';
 import { spawnBombBoss } from './boss.js';
 import { chests } from './chest.js';

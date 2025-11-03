@@ -1,6 +1,7 @@
 import { gameDifficulty, minGameDifficulty, maxGameDifficulty } from './settings.js';
 import { GC } from './GlobalConstants.js';
 import { colorRect, colorText, colorCircle } from './graphicsCommon.js';
+import { musicLevel, soundLevel } from './settings.js';
 
 // Global variables from window
 var canvas = window.canvas;
@@ -30,9 +31,6 @@ export var swooshSound = new soundOverlapsClass('swoosh', 0.7, 0);
 export var bombSound1 = new soundOverlapsClass('explosion1', 0.7, 0);
 export var bombSound2 = new soundOverlapsClass('explosion2', 0.7, 0);
 export var bombSound3 = new soundOverlapsClass('explosion3', 0.7, 0);
-
-var musicLevel = 0.5;
-var soundLevel = 0.5;
 
 var slidingMusic = false;
 var slidingSound = false;
@@ -165,54 +163,6 @@ export function changeMusic(direction) {
 		}
 	}
 	backgroundMusic.loopSong(songs[currSong % songs.length]);
-}
-
-export function showAudioSliders() {
-	//music
-	colorRect(GC.SLIDER_X, GC.TOP_SLIDER_Y, GC.SLIDER_LENGTH, GC.SLIDER_HEIGHT, '#E0E0E0');
-	colorText(
-		'Music Volume',
-		GC.SLIDER_LENGTH / 2 + GC.SLIDER_X - 65,
-		GC.TOP_SLIDER_Y + GC.SLIDER_HEIGHT * 4,
-		'#E0E0E0'
-	);
-	colorCircle(GC.SLIDER_X, GC.TOP_SLIDER_Y + GC.SLIDER_HEIGHT / 2, GC.SLIDER_HEIGHT / 2, '#E0E0E0');
-	colorCircle(
-		GC.SLIDER_X + GC.SLIDER_LENGTH,
-		GC.TOP_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
-		GC.SLIDER_HEIGHT / 2,
-		'#E0E0E0'
-	);
-
-	colorCircle(
-		musicLevel * GC.SLIDER_LENGTH + GC.SLIDER_X,
-		GC.TOP_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
-		GC.SLIDER_RADIUS,
-		'green'
-	);
-
-	//sound
-	colorRect(GC.SLIDER_X, GC.BOTTOM_SLIDER_Y, GC.SLIDER_LENGTH, GC.SLIDER_HEIGHT, '#E0E0E0');
-	colorText(
-		'Sound Volume',
-		GC.SLIDER_LENGTH / 2 + GC.SLIDER_X - 70,
-		GC.BOTTOM_SLIDER_Y + GC.SLIDER_HEIGHT * 4,
-		'#E0E0E0'
-	);
-	colorCircle(GC.SLIDER_X, GC.BOTTOM_SLIDER_Y + GC.SLIDER_HEIGHT / 2, GC.SLIDER_HEIGHT / 2, '#E0E0E0');
-	colorCircle(
-		GC.SLIDER_X + GC.SLIDER_LENGTH,
-		GC.BOTTOM_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
-		GC.SLIDER_HEIGHT / 2,
-		'#E0E0E0'
-	);
-
-	colorCircle(
-		soundLevel * GC.SLIDER_LENGTH + GC.SLIDER_X,
-		GC.BOTTOM_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
-		GC.SLIDER_RADIUS,
-		'green'
-	);
 }
 
 export var audioFormat;

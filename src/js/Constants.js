@@ -1,8 +1,7 @@
 // Constants.js - Centralized constants management (merged from GlobalConstants.js)
 // This module consolidates all constants to break circular dependencies
 
-// Import only what's needed from map.js (which doesn't create circular dependencies)
-import { TRACK_COLS } from './map.js';
+import { TRACK_COLS } from './mapConstants.js';
 
 // Note: allGems and allItems imports removed to break circular dependencies
 // These will be set later via setItemArrays() function

@@ -1,6 +1,7 @@
 import { drawImageRotatedScaled } from './graphicsCommon.js';
 import { warrior } from './GameState.js';
-import { createEffectCopy, burnDefenseEffect, knockbackDefenseEffect } from './item.js';
+import { createEffectCopy } from './itemEffects.js';
+import { burnDefenseEffect, knockbackDefenseEffect } from './itemAttackEffects.js';
 import {
 	healthAuraPic,
 	healthRegenAuraPic,
@@ -12,7 +13,6 @@ import {
 	damageAuraDisplayPic,
 } from './imageLoadingAdv.js';
 import { GC } from './GlobalConstants.js';
-import { EffectFunction } from './item.js';
 
 export function Aura(name) {
 	this.name = name;

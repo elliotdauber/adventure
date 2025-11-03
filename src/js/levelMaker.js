@@ -2,7 +2,6 @@ import { levelClass, linkLevels, spawn } from './levelClass.js';
 import { randomInt } from './utils.js';
 import { ALL_LEVELS_COLS, ALL_LEVELS_ROWS } from './levelClass.js';
 import {
-	tileHasTransparency,
 	NORTH,
 	EAST,
 	SOUTH,
@@ -42,8 +41,8 @@ import {
 	PORTAL_KEY,
 	TRACK_H,
 	TRACK_W,
-	getIndexFromXY,
-} from './map.js';
+} from './mapConstants.js';
+import { getIndexFromXY, tileHasTransparency } from './map.js';
 import { currentLevel } from './GameState.js';
 import { trackPics } from './imageLoadingAdv.js';
 import { spawnBombBoss } from './boss.js';

@@ -1,22 +1,9 @@
-import {
-	lifeStealEffectIconPic,
-	knockbackEffectIconPic,
-	snowflakePic,
-	burningEffectIconPic,
-	lightningBouncingPic,
-	speedDefenseEffectIconPic,
-	reflectDamageEffectIconPic,
-} from './imageLoadingAdv.js';
 import { randomInt } from './utils.js';
-import { enemies, currentLevel, warrior, fps } from './GameState.js';
-import { isAdjacentXY } from './map.js';
-import { drawImageRotatedScaled } from './graphicsCommon.js';
-import { GC } from './GlobalConstants.js';
 import { appleBite } from './audioAdv.js';	
-import { lifeSteal, knockback, burn, lightningChain, splashDamage, reflectDamage, speedIncreaseOnHit, burnDefense, knockbackDefense, EffectFunction, lifeStealEffect, knockbackEffect, burnEffect, lightningChainEffect, splashDamageEffect, freezeEffect, speedIncreaseOnHitEffect, knockbackDefenseEffect, reflectDamageEffect, createEffectCopy, PROBABILITY } from './itemEffects.js';
-// bouncingEffect moved to effectUtils.js to break circular dependency
+import { warrior } from './GameState.js';
+import { burnEffect, lifeStealEffect, knockbackEffect, lightningChainEffect, splashDamageEffect, freezeEffect, speedIncreaseOnHitEffect, knockbackDefenseEffect, reflectDamageEffect } from './itemAttackEffects.js';
+import { PROBABILITY, createEffectCopy } from './itemEffects.js';
 
-// var allItems; //defined at bottom of this page
 export var itemTypes = ['weapon', 'helmet', 'boots', 'armor', 'shield'];
 export var weapons = [];
 export var helmets = [];

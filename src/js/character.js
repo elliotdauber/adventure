@@ -6,23 +6,20 @@ import { weapons, armors, helmets, boots, shields } from './item.js';
 import { healthAura, damageAura, defenseAura, healthRegenAura } from './auras.js';
 import {
 	fireballSpell,
-	lightningSpell,
 	snowflakeSpell,
 	fireballRadialSpell,
 	snowflakeRadialSpell,
-	lightningRadialSpell,
 	fireballMultishotSpell,
 	snowflakeRotatingSpell,
-	lightningBouncingSpell,
 	fireballSpiralingSpell,
 	meteorSpell,
 } from './spells.js';
+import { lightningSpell, lightningBouncingSpell, lightningRadialSpell } from './lightningBouncingSpell.js';
 import { Notification } from './notifications.js';
-import { isAdjacentXY, getIndexFromXY, returnTileType, isBlockNearbyXY, isAdjacent } from './map.js';
+import { isAdjacentXY, getIndexFromXY, returnTileType, isBlockNearbyXY, isAdjacent, getIndex } from './map.js';
 import {
 	TRACK_ROWS,
 	TRACK_COLS,
-	getIndex,
 	TRACK_START,
 	TRACK_ROAD,
 	TRACK_W,

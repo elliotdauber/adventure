@@ -1,4 +1,4 @@
-import { createEffectCopy } from './item.js';
+
 import {
 	redGemTrianglePic,
 	blueGemTrianglePic,
@@ -19,7 +19,8 @@ import {
 	whiteGemPic,
 	purpleGemPic,
 } from './imageLoadingAdv.js';
-import { burnEffect } from './itemEffects.js';
+import { createEffectCopy } from './itemEffects.js';
+import { burnEffect } from './itemAttackEffects.js';
 
 export function Gem(name) {
 	this.type = 'gem';

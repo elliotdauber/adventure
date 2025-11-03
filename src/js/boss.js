@@ -5,17 +5,12 @@ import { colorRect, colorText } from './graphicsCommon.js';
 import { bombSound1, bombSound2, bombSound3 } from './audioAdv.js';
 import { camPanX, camPanY } from './cameraPan.js';
 import {
-	isAdjacent,
-	isAdjacentXY,
-	getIndexFromXY,
-	getIndex,
-	getRow,
-	getCol,
 	TRACK_ROAD,
 	SPIDER_START,
 	CAGE,
 	BOMB_BOSS_START,
 } from './mapConstants.js';
+import { getIndexFromXY, isAdjacent, isAdjacentXY, getIndex, getRow, getCol } from './map.js';
 import { randomInt } from './utils.js';
 import { trackGrid } from './GameState.js';
 import { colorCircle, drawImageRotatedScaled } from './graphicsCommon.js';

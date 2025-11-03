@@ -7,13 +7,11 @@ import {
 	EAST,
 	SOUTH,
 	WEST,
-	getCol,
-	getRow,
-	getIndexFromXY,
 	TRACK_ROAD,
 	TRACK_COLS,
 	TRACK_ROWS,
-} from './map.js';
+} from './mapConstants.js';
+import { getCol, getRow, getIndexFromXY } from './map.js';
 import { colorRect, colorCircle, drawImageRotatedScaled, coloredOutlineRectCorners } from './graphicsCommon.js';
 import { camPanX, camPanY } from './cameraPan.js';
 import { mouseOverMinimap } from './inputAdv.js';

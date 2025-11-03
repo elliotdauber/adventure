@@ -1,7 +1,6 @@
 import { GC } from './GlobalConstants.js';
 import { mouseInBounds } from './inventoryScreen.js';
 import { colorRect, colorText, colorCircle } from './graphicsCommon.js';
-import { showAudioSliders } from './audioAdv.js';
 
 const ctx = window.ctx;
 
@@ -12,6 +11,9 @@ export var showingMinimap = true;
 export var minGameDifficulty = 0.5;
 export var maxGameDifficulty = 3;
 export var gameDifficulty = 1;
+
+export var musicLevel = 0.5;
+export var soundLevel = 0.5;
 
 export function showSettings() {
 	ctx.save();
@@ -115,6 +117,54 @@ export function showGameDifficultySlider() {
 	colorCircle(
 		sliderX * GC.SLIDER_LENGTH + GC.SLIDER_X,
 		GC.DIFF_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
+		GC.SLIDER_RADIUS,
+		'green'
+	);
+}
+
+export function showAudioSliders() {
+	//music
+	colorRect(GC.SLIDER_X, GC.TOP_SLIDER_Y, GC.SLIDER_LENGTH, GC.SLIDER_HEIGHT, '#E0E0E0');
+	colorText(
+		'Music Volume',
+		GC.SLIDER_LENGTH / 2 + GC.SLIDER_X - 65,
+		GC.TOP_SLIDER_Y + GC.SLIDER_HEIGHT * 4,
+		'#E0E0E0'
+	);
+	colorCircle(GC.SLIDER_X, GC.TOP_SLIDER_Y + GC.SLIDER_HEIGHT / 2, GC.SLIDER_HEIGHT / 2, '#E0E0E0');
+	colorCircle(
+		GC.SLIDER_X + GC.SLIDER_LENGTH,
+		GC.TOP_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
+		GC.SLIDER_HEIGHT / 2,
+		'#E0E0E0'
+	);
+
+	colorCircle(
+		musicLevel * GC.SLIDER_LENGTH + GC.SLIDER_X,
+		GC.TOP_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
+		GC.SLIDER_RADIUS,
+		'green'
+	);
+
+	//sound
+	colorRect(GC.SLIDER_X, GC.BOTTOM_SLIDER_Y, GC.SLIDER_LENGTH, GC.SLIDER_HEIGHT, '#E0E0E0');
+	colorText(
+		'Sound Volume',
+		GC.SLIDER_LENGTH / 2 + GC.SLIDER_X - 70,
+		GC.BOTTOM_SLIDER_Y + GC.SLIDER_HEIGHT * 4,
+		'#E0E0E0'
+	);
+	colorCircle(GC.SLIDER_X, GC.BOTTOM_SLIDER_Y + GC.SLIDER_HEIGHT / 2, GC.SLIDER_HEIGHT / 2, '#E0E0E0');
+	colorCircle(
+		GC.SLIDER_X + GC.SLIDER_LENGTH,
+		GC.BOTTOM_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
+		GC.SLIDER_HEIGHT / 2,
+		'#E0E0E0'
+	);
+
+	colorCircle(
+		soundLevel * GC.SLIDER_LENGTH + GC.SLIDER_X,
+		GC.BOTTOM_SLIDER_Y + GC.SLIDER_HEIGHT / 2,
 		GC.SLIDER_RADIUS,
 		'green'
 	);

@@ -8,8 +8,6 @@ import {
 	GREEN_PORTAL_IN,
 	PORTAL_IN,
 	TELEPORT,
-	returnTileType,
-	getIndex,
 	SHOP,
 	TRACK_COLS,
 	CHEST,
@@ -18,7 +16,8 @@ import {
 	GEMSMITH,
 	FARMER,
 	TRACK_ROWS,
-} from './map.js';
+} from './mapConstants.js';
+import { returnTileType, getIndex } from './map.js';
 import {
 	chestOpen,
 	handleSliderInput,

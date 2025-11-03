@@ -11,7 +11,6 @@ import {
 	SPAWN_EAST,
 	SPAWN_SOUTH,
 	SPAWN_WEST,
-	SHOP,
 	tileHasTransparency,
 } from './map.js';
 import { levelMaker } from './levelMaker.js';

@@ -3,13 +3,14 @@
 // This file handles the spawning logic without creating cycles
 
 import { GC } from './GlobalConstants.js';
-import { TRACK_ROWS, TRACK_COLS, TRACK_W, TRACK_H, getIndex, SHOP, BLACKSMITH, ARMORER, GEMSMITH, FARMER, CHEST } from './mapConstants.js';
+import { TRACK_ROWS, TRACK_COLS, TRACK_W, TRACK_H, SHOP, BLACKSMITH, ARMORER, GEMSMITH, FARMER, CHEST } from './mapConstants.js';
 import { trackGrid } from './GameState.js';
 import { randomInt } from './utils.js';
 import { allGems } from './gem.js';
 import { armors, boots, consumables, helmets, shields, weapons } from './item.js';
 import { chestClass, chests } from './chest.js';
 import { shopClass, shops } from './shop.js';
+import { getIndex } from './map.js';
 
 export function spawnChests(maxNumItems, maxCoins, itemArray) {
 	chests.length = 0; // Clear array

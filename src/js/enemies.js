@@ -32,13 +32,12 @@ import { randomInt } from './utils.js';
 import { trackGrid } from './GameState.js';
 import { strikeSound, punchSound } from './audioAdv.js';
 import { colorRect, drawImageRotatedScaled } from './graphicsCommon.js';
-import { PROBABILITY, DPS, DURATION } from './item.js';
+import { PROBABILITY, DPS, DURATION, EffectFunction } from './itemEffects.js';
 import { fps, currentLevel } from './GameState.js';
 
 var ctx = window.ctx;
 import { gameDifficulty } from './settings.js';
 import { createCoins } from './coin.js';
-import { EffectFunction } from './item.js';
 import { projectileClass } from './projectile.js';
 import { drawImageTransparentScaled } from './graphicsCommon.js';
 import { burningEffectIconPic } from './imageLoadingAdv.js';

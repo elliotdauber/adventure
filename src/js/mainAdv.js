@@ -2,12 +2,11 @@
 import { 
     warrior, enemies, projectiles, currentLevel, paused, gamePaused, gameStarted, 
     gameLoading, levelLoading, fps, gameMode, notification,
-    setWarrior, setGameStarted, setGameLoading, setLevelLoading, setGamePaused, 
-    setPaused, resetProjectilesAndEnemies, setNotification
+    setWarrior
 } from './GameState.js';
-import { GC, OSC } from './Constants.js';
+import { GC } from './Constants.js';
 import { charClass } from './character.js';
-import { colorRect, colorText, colorCircle, drawImageRotatedScaled } from './graphicsCommon.js';
+import { colorRect, colorText, colorCircle } from './graphicsCommon.js';
 import { drawTracks } from './map.js';
 import { drawScreenTabs, selectedTab } from './screenTabs.js';
 import { handleMouseClick, updateMousePos, setupInput } from './inputAdv.js';
@@ -21,13 +20,14 @@ import { numRandomLevels, showCharacterChoiceScreen } from './openingScreen.js';
 import { setRandomAreas, loadNextRandomArea, loadArea, area1 } from './areaClass.js';
 import { loadImages } from './imageLoadingAdv.js';
 import { backgroundMusic, walkingSound } from './audioAdv.js';
-import { setSkillTreeLocations } from './spells.js';
+import { fireballMultishotSpell, fireballRadialSpell, fireballSpell, snowflakeRadialSpell, snowflakeRotatingSpell, snowflakeSpell } from './spells.js';
 import { setAuraTreeLocations } from './auras.js';
 import { showSettings } from './settings.js';
 import { cameraFollow, camPanX, camPanY } from './cameraPan.js';
 import { showingMinimap } from './settings.js';
 import { loadLevel } from './levelClass.js';
 import { coins } from './coin.js';
+import { lightningBouncingSpell, lightningSpell, lightningRadialSpell } from './lightningBouncingSpell.js';
 
 const canvas = window.canvas;
 const ctx = window.ctx;
@@ -272,4 +272,17 @@ function lose() {
 	colorText('You lose :(', canvas.width / 2 - 110, canvas.height / 2 - 30, 'white');
 	colorText('Click to continue', canvas.width / 2 - 190, canvas.height / 2 + 40, 'white');
 	ctx.restore();
+}
+
+function setSkillTreeLocations() {
+	fireballSpell.setSkillTreeXY(GC.FIRE_SPELL_1X, GC.SPELLS_FIRST_ROW_Y);
+	lightningSpell.setSkillTreeXY(GC.LIGHTNING_SPELL_1X, GC.SPELLS_FIRST_ROW_Y);
+	snowflakeSpell.setSkillTreeXY(GC.SNOWFLAKE_SPELL_1X, GC.SPELLS_FIRST_ROW_Y);
+	fireballRadialSpell.setSkillTreeXY(GC.FIRE_SPELL_1X, GC.SPELLS_SECOND_ROW_Y);
+	lightningRadialSpell.setSkillTreeXY(GC.LIGHTNING_SPELL_1X, GC.SPELLS_SECOND_ROW_Y);
+	snowflakeRadialSpell.setSkillTreeXY(GC.SNOWFLAKE_SPELL_1X, GC.SPELLS_SECOND_ROW_Y);
+	fireballMultishotSpell.setSkillTreeXY(GC.FIRE_SPELL_1X, GC.SPELLS_THIRD_ROW_Y);
+	snowflakeRotatingSpell.setSkillTreeXY(GC.SNOWFLAKE_SPELL_1X, GC.SPELLS_THIRD_ROW_Y);
+	lightningBouncingSpell.setSkillTreeXY(GC.LIGHTNING_SPELL_1X, GC.SPELLS_THIRD_ROW_Y);
+	// fireballSpiralingSpell.setSkillTreeXY(GC.SNOWFLAKE_SPELL_1X, GC.SPELLS_FIRST_ROW_Y);
 }
